@@ -8,6 +8,7 @@ import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
 import ca.ucalgary.ensf480.flightreservation.ui.MainFrame;
+import ca.ucalgary.ensf480.flightreservation.database.DatabaseInitializer;
 
 public final class App {
 
@@ -15,6 +16,7 @@ public final class App {
     }
 
     public static void main(String[] args) throws SQLException, IOException {
+        DatabaseInitializer.createIfMissing();
         SwingUtilities.invokeLater(() -> {
             useSystemDefaults();
             try {
