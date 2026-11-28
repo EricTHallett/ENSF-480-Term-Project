@@ -6,7 +6,9 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
+import ca.ucalgary.ensf480.flightreservation.domain.Flight;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
 
 public final class DatabaseCallbacks {
@@ -22,8 +24,7 @@ public final class DatabaseCallbacks {
     // Flights
 
     public static Object[][] searchFlight(String[] args) {
-        System.out.println("DatabaseCallbacks.searchFlights: " + Arrays.toString(args));
-        return new Object[0][0];
+        return toFlightRows(FLIGHTS.search(args));
     }
 
     public static void addFlight(String[] args) throws IllegalArgumentException {
@@ -44,12 +45,15 @@ public final class DatabaseCallbacks {
     }
 
     public static Object[][] listFlights() {
-        // Placeholder data until a SELECT query is implemented.
-        return FLIGHTS.findAll().stream()
+        return toFlightRows(FLIGHTS.findAll());
+    }
+
+    private static Object[][] toFlightRows(List<Flight> flights) {
+        return flights.stream()
                 .map(f -> new Object[]{f.getId(), f.getAirline(), f.getDepartureTime(), f.getArrivalTime(),
-                     f.getTotalSeats(), f.getAvailableSeats(), f.getPrice(), f.getOrigin(),
-                     f.getDestination(), f.getStatus().name()})
-                .toArray(Object[][]::new);
+                        f.getTotalSeats(), f.getAvailableSeats(), f.getPrice(), f.getOrigin(),
+                        f.getDestination(), f.getStatus().name()})
+                    .toArray(Object[][]::new);
     }
 
     // Reservations

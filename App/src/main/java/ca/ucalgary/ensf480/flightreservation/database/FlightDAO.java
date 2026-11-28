@@ -115,7 +115,8 @@ public class FlightDAO implements DAO<Flight> {
         List<Flight> flights = new ArrayList<>();
 
         try {
-            PreparedStatement stmt = dbConnect.prepareStatement(SELECT_FLIGHT + " ORDER BY f.departure_time");
+            PreparedStatement stmt = dbConnect.prepareStatement(
+                    SELECT_FLIGHT + " WHERE f.status <> 'REMOVED' ORDER BY f.departure_time");
             ResultSet results = stmt.executeQuery();
 
             while (results.next()) {
@@ -129,5 +130,57 @@ public class FlightDAO implements DAO<Flight> {
             throw new RuntimeException("Error finding flights", e);
         }
         return flights;
+    }
+
+    private static final String[] SEARCH_FILTERS = {
+            "f.id = ?",
+            "f.airline_code LIKE ?",
+            "f.departure_time LIKE ?",
+            "f.arrival_time LIKE ?",
+            "f.total_seats = ?",
+            "f.available_seats >= ?",
+            "f.price_cents <= ?",
+            "f.origin LIKE ?",
+            "f.destination LIKE ?",
+            "f.status LIKE ?"
+    };
+
+    public List<Flight> search(String[] values) {
+        StringBuilder sql = new StringBuilder(SELECT_FLIGHT + " WHERE f.status <> 'REMOVED'");
+        List<Object> params = new ArrayList<>();
+
+        for (int i = 0; i < SEARCH_FILTERS.length; i++) {
+            String value = values[i].trim();
+            if (value.isEmpty()) continue;
+            sql.append(" AND ").append(SEARCH_FILTERS[i]);
+            params.add(toParameter(i, value));
+        }
+        sql.append(" ORDER BY f.departure_time");
+
+        List<Flight> flights = new ArrayList<>();
+        try (PreparedStatement stmt = dbConnect.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) stmt.setObject(i + 1, params.get(i));
+
+            try (ResultSet results = stmt.executeQuery()) {
+                while (results.next()) flights.add(createFromResultSet(results));
+            }
+        }
+        catch (SQLException e) {
+            throw new RuntimeException("Error searching flights", e);
+        }
+        return flights;
+    }
+
+    private static Object toParameter(int field, String value) {
+        try {
+            return switch (field) {
+                case 0, 4, 5 -> Integer.parseInt(value);
+                case 6 -> Math.round(Double.parseDouble(value) * 100);
+                default -> "%" + value + "%";
+            };
+        }
+        catch (NumberFormatException e) {
+            throw new IllegalArgumentException("\"" + value + "\" is not a valid number");
+        }
     }
 }
