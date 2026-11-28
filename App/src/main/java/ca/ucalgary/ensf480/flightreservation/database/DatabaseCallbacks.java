@@ -8,7 +8,9 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
+import ca.ucalgary.ensf480.flightreservation.control.BookingController;
 import ca.ucalgary.ensf480.flightreservation.domain.Flight;
+import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
 
 public final class DatabaseCallbacks {
@@ -18,6 +20,7 @@ public final class DatabaseCallbacks {
     private static final ReservationDAO RESERVATIONS = new ReservationDAO(DB);
     private static final UserDAO USERS = new UserDAO(DB);
     private static final AircraftDAO AIRCRAFT = new AircraftDAO(DB);
+    private static final BookingController BOOKINGS = new BookingController(DB);
 
     private DatabaseCallbacks() {}
 
@@ -56,6 +59,18 @@ public final class DatabaseCallbacks {
                     .toArray(Object[][]::new);
     }
 
+    public static void bookFlight(String[] args) {
+        int seats;
+        try {
+            seats = Integer.parseInt(args[2]);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Seats must be a whole number");
+        }
+        if (seats < 1) throw new IllegalArgumentException("Book at least one seat");
+
+        BOOKINGS.book(args[1], Integer.parseInt(args[0]), seats, PaymentStrategy.valueOf(args[3]));
+    }
+
     // Reservations
 
     public static Object[][] searchReservation(String[] args) {
@@ -68,7 +83,7 @@ public final class DatabaseCallbacks {
     }
 
     public static void cancelReservation(String[] args) {
-        System.out.println("DatabaseCallbacks.cancelReservation: " + Arrays.toString(args));
+        BOOKINGS.cancel(args[0], Integer.parseInt(args[1]));
     }
 
     public static void removeReservation(String[] args) {

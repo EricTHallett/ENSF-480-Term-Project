@@ -2,6 +2,8 @@ package ca.ucalgary.ensf480.flightreservation.ui.Modules.Reservations;
 
 import java.util.function.Consumer;
 
+import javax.swing.JOptionPane;
+
 import ca.ucalgary.ensf480.flightreservation.database.DatabaseCallbacks;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
 
@@ -16,7 +18,11 @@ public final class ReservationsModule implements Module {
     }
     public Object[][] getActionButtonArray() { return actionButtons; }
     public void viewReservation(String[] args) { DatabaseCallbacks.viewReservation(args); }
-    public void cancelReservation(String[] args) { DatabaseCallbacks.cancelReservation(args); }
+    public void cancelReservation(String[] args) {
+        int choice = JOptionPane.showConfirmDialog(null, "Cancel the booking for" + args[0] + " on flight " + args[1] + "?",
+                "Cancel Reservation", JOptionPane.YES_NO_OPTION);
+        if (choice == JOptionPane.YES_OPTION) DatabaseCallbacks.cancelReservation(args);
+    }
     public void removeReservation(String[] args) { DatabaseCallbacks.removeReservation(args); }
     public Object[][] searchDatabase(String[] value){
         return DatabaseCallbacks.searchReservation(value);
