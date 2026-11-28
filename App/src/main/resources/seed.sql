@@ -67,7 +67,10 @@ INSERT INTO Aircraft (id, aircraft_model, seats, is_active) VALUES
 ;
 
 INSERT INTO Flight (id, airline_code, aircraft_id, departure_time, arrival_time, total_seats, available_seats, price_cents, origin, destination, status) VALUES
-    (1, "ACA", 1, "2027-03-01T12:00:00", "2027-03-01T13:30:00", 327, 326, 10000, "Calgary", "Vancouver", "SCHEDULED")
+    (1, "ACA", 1, "2027-03-01T12:00:00", "2027-03-01T13:30:00", 327, 326, 10000, "Calgary", "Vancouver", "SCHEDULED"),
+    (2, "WJA", 1, "2027-03-02T08:00:00", "2027-03-02T11:45:00", 327, 327, 25000, "Calgary", "Toronto", "SCHEDULED"),
+    (3, "ACA", 1, "2027-03-03T15:00:00", "2027-03-03T16:00:00", 327, 12, 8000, "Edmonton", "Calgary", "SCHEDULED"),
+    (4, "WJA", 1, "2027-03-04T09:00:00", "2027-03-04T10:00:00", 327, 327, 9000, "Calgary", "Vancouver", "REMOVED")
 ;
 
 INSERT INTO Reservation (passenger_email, flight_id, num_seats, price_cents, status, payment_strategy) VALUES

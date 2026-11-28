@@ -21,8 +21,8 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
-import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Flights.FlightsModule;
+import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
 import ca.ucalgary.ensf480.flightreservation.ui.Navigation.AdminNavigation;
 import ca.ucalgary.ensf480.flightreservation.ui.Navigation.FlightAgentNavigation;
 import ca.ucalgary.ensf480.flightreservation.ui.Navigation.Navigation;
@@ -104,11 +104,14 @@ public final class MainFrame extends JFrame {
             String[] values = Arrays.stream(fields)
                     .map(JTextField::getText)
                     .toArray(String[]::new);
-
-            table.setModel(new DefaultTableModel(
-                    module.searchDatabase(values),
-                    module.getTableColumns()
-            ));
+            try {
+                table.setModel(new DefaultTableModel(
+                        module.searchDatabase(values),
+                        module.getTableColumns()
+                ));
+            } catch (IllegalArgumentException ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Invalid input", JOptionPane.ERROR_MESSAGE);
+            }
         });
 
         fieldsPanel.add(search);
