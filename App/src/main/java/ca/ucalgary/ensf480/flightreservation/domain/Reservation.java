@@ -76,4 +76,11 @@ public class Reservation {
 		return paymentStrategy;
 	}
 
+    public void cancel() {
+        if (status != ReservationStatus.RESERVED) throw new IllegalStateException("Only active reservations can be cancelled");
+        if (flight.hasDeparted()) throw new IllegalStateException("This flight has already departed");
+
+        flight.releaseSeats(numSeats);
+        status = ReservationStatus.CANCELLED;
+    }
 }

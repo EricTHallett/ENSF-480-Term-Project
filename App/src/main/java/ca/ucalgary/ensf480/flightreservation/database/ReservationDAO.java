@@ -55,13 +55,15 @@ public class ReservationDAO implements DAO<Reservation> {
 
         try {
             PreparedStatement stmt = dbConnect.prepareStatement(
-                "UPDATE Reservation SET num_seats=?, price_cents=?, status=? WHERE passenger_email=? AND flight_id=?");
+                "UPDATE Reservation SET num_seats=?, price_cents=?, status=?, payment_strategy=? " +
+                 "WHERE passenger_email=? AND flight_id=?");
  
             stmt.setInt(1, reservation.getNumSeats());
             stmt.setInt(2, reservation.getPriceCents());
             stmt.setString(3, reservation.getStatus().name());
-            stmt.setString(4, reservation.getPassenger().getEmail());
-            stmt.setInt(5, reservation.getFlight().getId());
+            stmt.setString(4, Objects.toString(reservation.getPaymentStrategy(), null));
+            stmt.setString(5, reservation.getPassenger().getEmail());
+            stmt.setInt(6, reservation.getFlight().getId());
 
             stmt.executeUpdate();
             stmt.close();

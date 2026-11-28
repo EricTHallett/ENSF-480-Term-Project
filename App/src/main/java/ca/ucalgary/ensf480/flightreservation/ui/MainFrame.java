@@ -163,7 +163,12 @@ public final class MainFrame extends JFrame {
                 } else {
                     values = new String[0];
                 }
-                callback.accept(values);
+                try {
+                    callback.accept(values);
+                    showModule(module);
+                } catch (IllegalArgumentException | IllegalStateException ex) {
+                    JOptionPane.showMessageDialog(this, ex.getMessage(), "Action Failed", JOptionPane.ERROR_MESSAGE);
+                }
             });
 
             bar.add(button);

@@ -5,9 +5,11 @@ import java.util.function.Consumer;
 import ca.ucalgary.ensf480.flightreservation.database.DatabaseCallbacks;
 import ca.ucalgary.ensf480.flightreservation.ui.Dialogs.FlightDialog;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
+import ca.ucalgary.ensf480.flightreservation.ui.Dialogs.BookingDialog;
 
 public final class FlightsModule implements Module {
     private final Object[][] actionButtons = {
+        {"Book Flight", (Consumer<String[]>) this::bookFlight},
         {"Add Flight", (Consumer<String[]>) this::addFlight, false},
         {"Remove Flight", (Consumer<String[]>) this::removeFlight},
         {"Update Flight", (Consumer<String[]>) this::updateFlight},
@@ -23,6 +25,10 @@ public final class FlightsModule implements Module {
         return actionButtons;
     }
 
+
+    public void bookFlight(String[] row) {
+        BookingDialog.showDialog(row[0], DatabaseCallbacks::bookFlight);
+    }
 
     public void addFlight(String[] args) {
         FlightDialog.showDialog(DatabaseCallbacks::addFlight,new FlightsModule());
