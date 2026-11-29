@@ -10,6 +10,7 @@ import java.util.List;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.stream.Collectors;
 
 import ca.ucalgary.ensf480.flightreservation.control.BookingController;
 import ca.ucalgary.ensf480.flightreservation.control.CustomerController;
@@ -30,6 +31,7 @@ public final class DatabaseCallbacks {
     private static final ReservationDAO RESERVATIONS = new ReservationDAO(DB);
     private static final UserDAO USERS = new UserDAO(DB);
     private static final AircraftDAO AIRCRAFT = new AircraftDAO(DB);
+    private static final PaymentDAO PAYMENTS = new PaymentDAO(DB);
     private static final BookingController BOOKINGS = new BookingController(DB);
     private static final CustomerController CUSTOMERS = new CustomerController(DB);
     private static final LoginController LOGIN = new LoginController(DB);
@@ -124,19 +126,27 @@ public final class DatabaseCallbacks {
         Flight flight = r.getFlight();
         DateTimeFormatter time = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
 
+        String payments = PAYMENTS.findByBooking(passenger.getEmail(), flight.getId()).stream()
+                .map(p -> String.format("%s %s $%.2f (%s)", p.getCreatedAt().format(time),
+                        p.getStatus(), p.getAmountCents() / 100.0, p.getMethod()))
+                .collect(Collectors.joining("\n"));
+        
         return String.join("\n",
-                "Passenger: " + passenger.getFirstName() + " " + passenger.getLastName(),
-                "Email: " + passenger.getEmail(),
-                "",
-                "Flight: " + flight.getId() + " (" + flight.getAirline() + ")",
-                "Route: " + flight.getOrigin() + " to " + flight.getDestination(),
-                "Departs: " + flight.getDepartureTime().format(time),
-                "Arrives: " + flight.getArrivalTime().format(time),
-                "",
-                "Seats: " + r.getNumSeats(),
-                String.format("Price: $%.2f", r.getPriceCents() / 100.0),
-                "Payment method: " + r.getPaymentStrategy(),
-                "Status: " + r.getStatus());
+            "Passenger: " + passenger.getFirstName() + " " + passenger.getLastName(),
+            "Email: " + passenger.getEmail(),
+            "",
+            "Flight: " + flight.getId() + " (" + flight.getAirline() + ")",
+            "Route: " + flight.getOrigin() + " to " + flight.getDestination(),
+            "Departs: " + flight.getDepartureTime().format(time),
+            "Arrives: " + flight.getArrivalTime().format(time),
+            "",
+            "Seats: " + r.getNumSeats(),
+            String.format("Price: $%.2f", r.getPriceCents() / 100.0),
+            "Payment method: " + r.getPaymentStrategy(),
+            "Status: " + r.getStatus(),
+            "",
+            "Payment history:",
+            payments.isEmpty() ? "None" : payments);
     }
 
     public static void cancelReservation(String[] args) {
