@@ -21,6 +21,8 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
+import ca.ucalgary.ensf480.flightreservation.database.DatabaseCallbacks;
+import ca.ucalgary.ensf480.flightreservation.ui.Dialogs.LoginDialog;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Flights.FlightsModule;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
 import ca.ucalgary.ensf480.flightreservation.ui.Navigation.AdminNavigation;
@@ -39,15 +41,13 @@ public final class MainFrame extends JFrame {
         setSize(1100, 700);
         setLocationRelativeTo(null);
 
-        String[] roles = {"User", "Flight Agent", "Admin", "Super User"};
-        String role = (String) JOptionPane.showInputDialog(this, "Select role", "Role",
-                JOptionPane.QUESTION_MESSAGE, null, roles, roles[0]);
-        if (role == null) role = "User";
+        String role = LoginDialog.showDialog();
+        if (role == null) System.exit(0);
 
         navigation = switch (role) {
-            case "Flight Agent" -> new FlightAgentNavigation(this::showModule, this::logout);
-            case "Admin" -> new AdminNavigation(this::showModule, this::logout);
-            case "Super User" -> new SuperUserNavigation(this::showModule, this::logout);
+            case LoginDialog.FLIGHT_AGENT -> new FlightAgentNavigation(this::showModule, this::logout);
+            case LoginDialog.ADMIN -> new AdminNavigation(this::showModule, this::logout);
+            case LoginDialog.SUPER_USER -> new SuperUserNavigation(this::showModule, this::logout);
             default -> new UserNavigation(this::showModule, this::logout);
         };
 
@@ -222,6 +222,7 @@ public final class MainFrame extends JFrame {
     }
     public void logout() {
         dispose();
+        DatabaseCallbacks.signOut();
         new MainFrame().setVisible(true);
     }
 }

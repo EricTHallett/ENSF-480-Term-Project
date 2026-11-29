@@ -9,12 +9,13 @@ import java.util.Arrays;
 import java.util.List;
 
 import ca.ucalgary.ensf480.flightreservation.control.BookingController;
+import ca.ucalgary.ensf480.flightreservation.control.CustomerController;
+import ca.ucalgary.ensf480.flightreservation.control.LoginController;
 import ca.ucalgary.ensf480.flightreservation.domain.Flight;
 import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
-import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
-import ca.ucalgary.ensf480.flightreservation.control.CustomerController;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
 import ca.ucalgary.ensf480.flightreservation.domain.User;
+import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
 
 public final class DatabaseCallbacks {
 
@@ -25,6 +26,7 @@ public final class DatabaseCallbacks {
     private static final AircraftDAO AIRCRAFT = new AircraftDAO(DB);
     private static final BookingController BOOKINGS = new BookingController(DB);
     private static final CustomerController CUSTOMERS = new CustomerController(DB);
+    private static final LoginController LOGIN = new LoginController(DB);
 
     private DatabaseCallbacks() {}
 
@@ -225,8 +227,16 @@ public final class DatabaseCallbacks {
 
     // Bottom navigation operations
 
-    public static void viewUserInfo() {
-        System.out.println("DatabaseCallbacks.viewUserInfo");
+    public static void signIn(String email, UserRole role) {
+        LOGIN.signIn(email, role);
+    }
+
+    public static void signOut() {
+        LOGIN.signOut();
+    }
+
+    public static User currentUser() {
+        return LOGIN.getCurrentUser();
     }
 
     public static void sendPromotion() {
