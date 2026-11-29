@@ -68,15 +68,27 @@ public final class DatabaseCallbacks {
     }
 
     public static void bookFlight(String[] args) {
-        int seats;
-        try {
-            seats = Integer.parseInt(args[2]);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Seats must be a whole number");
-        }
-        if (seats < 1) throw new IllegalArgumentException("Book at least one seat");
+        int flightId = parseNumber(args[0], "Flight ID");
+        BOOKINGS.book(args[1], flightId, parseSeats(args[2]), PaymentStrategy.valueOf(args[3]));
+    }
 
-        BOOKINGS.book(args[1], Integer.parseInt(args[0]), seats, PaymentStrategy.valueOf(args[3]));
+    public static void modifyReservation(String[] args) {
+        BOOKINGS.modify(args[0], parseNumber(args[1], "Flight ID"),
+                parseNumber(args[2], "Flight ID"), parseSeats(args[3]));
+    }
+
+    public static int parseSeats(String text) {
+        int seats = parseNumber(text, "Seats");
+        if (seats < 1) throw new IllegalArgumentException("Book at least one seat");
+        return seats;
+    }
+
+    public static int parseNumber(String text, String name) {
+        try {
+            return Integer.parseInt(text);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(name + " must be a whole number");
+        }
     }
 
     // Reservations
@@ -92,10 +104,6 @@ public final class DatabaseCallbacks {
 
     public static void cancelReservation(String[] args) {
         BOOKINGS.cancel(args[0], Integer.parseInt(args[1]));
-    }
-
-    public static void removeReservation(String[] args) {
-        System.out.println("DatabaseCallbacks.removeReservation: " + Arrays.toString(args));
     }
 
     public static Object[][] listReservations() {
