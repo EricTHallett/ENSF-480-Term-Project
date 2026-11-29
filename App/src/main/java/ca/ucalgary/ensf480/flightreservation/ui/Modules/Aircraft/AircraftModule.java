@@ -28,7 +28,7 @@ public final class AircraftModule implements Module {
 
     //Module Interface
     public void addAircraft(String[] args) {
-        AircraftDialog.showAddDialog(DatabaseCallbacks::addAircraft, new AircraftModule());
+        AircraftDialog.showAddDialog(DatabaseCallbacks::addAircraft);
     }
 
     public void viewAircraft(String[] args) {

@@ -23,6 +23,7 @@ import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
 import ca.ucalgary.ensf480.flightreservation.domain.User;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
 import ca.ucalgary.ensf480.flightreservation.control.FlightController;
+import ca.ucalgary.ensf480.flightreservation.control.AircraftController;
 
 public final class DatabaseCallbacks {
 
@@ -37,6 +38,7 @@ public final class DatabaseCallbacks {
     private static final LoginController LOGIN = new LoginController(DB);
     private static final PromotionController PROMOTIONS = new PromotionController(DB);
     private static final FlightController FLIGHT_MANAGER = new FlightController(DB);
+    private static final AircraftController FLEET_MANAGER = new AircraftController(DB);
 
     private DatabaseCallbacks() {}
 
@@ -267,41 +269,30 @@ public final class DatabaseCallbacks {
                 .toArray(Object[][]::new);
     }
 
-    public static void addAircraft(String[] args) throws IllegalArgumentException {
-        AIRCRAFT.add(new Aircraft(Integer.parseInt(args[0]), args[1], Integer.parseInt(args[2]), Boolean.parseBoolean(args[3])));
+    public static void addAircraft(String[] args) {
+        FLEET_MANAGER.add(args[0], parseNumber(args[1], "Seats"));
     }
 
     public static String viewAircraft(String[] args) {
-        Aircraft aircraft = AIRCRAFT.findByArgs(args).get(0);
+        Aircraft aircraft = FLEET_MANAGER.find(parseNumber(args[0], "Aircraft ID"));
 
-        return String.format("""
-            Model: %s
-            Number of Seats: %d
-            Status: %s
-        """, 
-        aircraft.getModel(), 
-        aircraft.getSeats(),
-        aircraft.isActive() ? "Active" : "Inactive");
+        return String.join("\n",
+                "Aircraft ID: " + aircraft.getId(),
+                "Model: " + aircraft.getModel(),
+                "Seats: " + aircraft.getSeats(),
+                "Status: " + (aircraft.isActive() ? "Active" : "Inactive"));
     }
 
-    public static void updateAircraft(String[] args) throws IllegalArgumentException {
-        Aircraft aircraft = AIRCRAFT.findById(Integer.parseInt(args[0]));
-        aircraft.setSeats(Integer.parseInt(args[2]));
-        aircraft.setActive(Boolean.parseBoolean(args[3]));
-
-        AIRCRAFT.update(aircraft);
+    public static void updateAircraft(String[] args) {
+        FLEET_MANAGER.update(parseNumber(args[0], "Aircraft ID"), parseNumber(args[1], "Seats"));
     }
 
     public static void deactivateAircraft(String[] args) {
-        Aircraft aircraft = AIRCRAFT.findByArgs(args).get(0);
-        aircraft.setActive(false);
-        AIRCRAFT.update(aircraft);
+        FLEET_MANAGER.setActive(parseNumber(args[0], "Aircraft ID"), false);
     }
 
     public static void reactivateAircraft(String[] args) {
-        Aircraft aircraft = AIRCRAFT.findByArgs(args).get(0);
-        aircraft.setActive(true);
-        AIRCRAFT.update(aircraft);
+        FLEET_MANAGER.setActive(parseNumber(args[0], "Aircraft ID"), true);
     }
 
     public static Object[][] listAircraft() {
