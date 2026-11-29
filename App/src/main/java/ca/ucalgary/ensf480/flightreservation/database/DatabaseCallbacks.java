@@ -70,7 +70,7 @@ public final class DatabaseCallbacks {
 
     public static void bookFlight(String[] args) {
         int flightId = parseNumber(args[0], "Flight ID");
-        BOOKINGS.book(args[1], flightId, parseSeats(args[2]), PaymentStrategy.valueOf(args[3]));
+        BOOKINGS.book(args[1].trim().toLowerCase(), flightId, parseSeats(args[2]), PaymentStrategy.valueOf(args[3]));
     }
 
     public static void modifyReservation(String[] args) {
