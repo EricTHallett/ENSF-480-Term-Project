@@ -6,9 +6,9 @@ public class Reservation {
     private int numSeats;
     private int priceCents;
     private ReservationStatus status;
-    private final PaymentStrategy paymentStrategy;
+    private final PaymentMethod paymentMethod;
 
-    public Reservation(User passenger, Flight flight, int numSeats, ReservationStatus status, PaymentStrategy paymentStrategy) {
+    public Reservation(User passenger, Flight flight, int numSeats, ReservationStatus status, PaymentMethod paymentMethod) {
         if (!flight.isBookable()) throw new IllegalStateException("Flight cannot be booked.");
         flight.reserveSeats(numSeats);
 
@@ -17,17 +17,17 @@ public class Reservation {
         this.numSeats = numSeats;
         this.priceCents = priceFor(flight, numSeats);
         this.status = status;
-        this.paymentStrategy = paymentStrategy;
+        this.paymentMethod = paymentMethod;
     }
 
     public Reservation(User passenger, Flight flight, int numSeats, int priceCents,
-                       ReservationStatus status, PaymentStrategy paymentStrategy) {
+                       ReservationStatus status, PaymentMethod paymentMethod) {
         this.passenger = passenger;
         this.flight = flight;
         this.numSeats = numSeats;
         this.priceCents = priceCents;
         this.status = status;
-        this.paymentStrategy = paymentStrategy;
+        this.paymentMethod = paymentMethod;
     }
 
     private static int priceFor(Flight flight, int seats) {
@@ -72,8 +72,8 @@ public class Reservation {
         this.status = status;
     }
 
-	public PaymentStrategy getPaymentStrategy() {
-		return paymentStrategy;
+	public PaymentMethod getPaymentMethod() {
+		return paymentMethod;
 	}
 
     public void cancel() {

@@ -11,16 +11,16 @@ public class Payment {
     private int paymentId;
     private final Reservation reservation;
     private final int amountCents;
-    private final PaymentStrategy method;
+    private final PaymentMethod method;
     private final PaymentStatus status;
     private final LocalDateTime createdAt;
 
     public Payment(Reservation reservation, int amountCents, PaymentStatus status) {
-        this(0, reservation, amountCents, reservation.getPaymentStrategy(), status,
+        this(0, reservation, amountCents, reservation.getPaymentMethod(), status,
                 LocalDateTime.now().truncatedTo(ChronoUnit.SECONDS));
     }
 
-    public Payment(int paymentId, Reservation reservation, int amountCents, PaymentStrategy method,
+    public Payment(int paymentId, Reservation reservation, int amountCents, PaymentMethod method,
             PaymentStatus status, LocalDateTime createdAt) {
         if (reservation == null || method == null || status == null || createdAt == null)
             throw new IllegalArgumentException("Payment is missing details");
@@ -51,7 +51,7 @@ public class Payment {
         return amountCents;
     }
 
-    public PaymentStrategy getMethod() {
+    public PaymentMethod getMethod() {
         return method;
     }
 
