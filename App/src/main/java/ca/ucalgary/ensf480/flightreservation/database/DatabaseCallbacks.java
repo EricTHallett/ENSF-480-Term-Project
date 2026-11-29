@@ -12,6 +12,7 @@ import ca.ucalgary.ensf480.flightreservation.control.BookingController;
 import ca.ucalgary.ensf480.flightreservation.control.CustomerController;
 import ca.ucalgary.ensf480.flightreservation.control.LoginController;
 import ca.ucalgary.ensf480.flightreservation.control.PromotionController;
+import ca.ucalgary.ensf480.flightreservation.domain.Aircraft;
 import ca.ucalgary.ensf480.flightreservation.domain.Flight;
 import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
@@ -201,28 +202,46 @@ public final class DatabaseCallbacks {
     // Aircraft
 
     public static Object[][] searchAircraft(String[] args) {
-        System.out.println("DatabaseCallbacks.searchAircraft: " + Arrays.toString(args));
-        return new Object[0][0];
+        return AIRCRAFT.findByArgs(args).stream()
+                .map(f -> new Object[] { f.getId(), f.getModel(), f.getSeats(), f.isActive() })
+                .toArray(Object[][]::new);
     }
 
     public static void addAircraft(String[] args) throws IllegalArgumentException {
-        System.out.println("DatabaseCallbacks.addAircraft: " + Arrays.toString(args));
+        AIRCRAFT.add(new Aircraft(Integer.parseInt(args[0]), args[1], Integer.parseInt(args[2]), Boolean.parseBoolean(args[3])));
     }
 
-    public static void viewAircraft(String[] args) {
-        System.out.println("DatabaseCallbacks.viewAircraft: " + Arrays.toString(args));
+    public static String viewAircraft(String[] args) {
+        Aircraft aircraft = AIRCRAFT.findByArgs(args).get(0);
+
+        return String.format("""
+            Model: %s
+            Number of Seats: %d
+            Status: %s
+        """, 
+        aircraft.getModel(), 
+        aircraft.getSeats(),
+        aircraft.isActive() ? "Active" : "Inactive");
+    }
+
+    public static void updateAircraft(String[] args) throws IllegalArgumentException {
+        Aircraft aircraft = AIRCRAFT.findById(Integer.parseInt(args[0]));
+        aircraft.setSeats(Integer.parseInt(args[2]));
+        aircraft.setActive(Boolean.parseBoolean(args[3]));
+
+        AIRCRAFT.update(aircraft);
     }
 
     public static void deactivateAircraft(String[] args) {
-        System.out.println("DatabaseCallbacks.deactivateAircraft: " + Arrays.toString(args));
+        Aircraft aircraft = AIRCRAFT.findByArgs(args).get(0);
+        aircraft.setActive(false);
+        AIRCRAFT.update(aircraft);
     }
 
     public static void reactivateAircraft(String[] args) {
-        System.out.println("DatabaseCallbacks.reactivateAircraft: " + Arrays.toString(args));
-    }
-
-    public static void deleteAircraft(String[] args) {
-        System.out.println("DatabaseCallbacks.deleteAircraft: " + Arrays.toString(args));
+        Aircraft aircraft = AIRCRAFT.findByArgs(args).get(0);
+        aircraft.setActive(true);
+        AIRCRAFT.update(aircraft);
     }
 
     public static Object[][] listAircraft() {
