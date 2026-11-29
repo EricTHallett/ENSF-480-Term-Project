@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.time.format.DateTimeFormatter;
 
 import ca.ucalgary.ensf480.flightreservation.control.BookingController;
 import ca.ucalgary.ensf480.flightreservation.control.CustomerController;
@@ -94,12 +95,30 @@ public final class DatabaseCallbacks {
     // Reservations
 
     public static Object[][] searchReservation(String[] args) {
-        System.out.println("DatabaseCallbacks.searchReservations: " + Arrays.toString(args));
-        return new Object[0][0];
+        return toReservationRows(RESERVATIONS.search(args, ownerEmail()));
     }
 
-    public static void viewReservation(String[] args) {
-        System.out.println("DatabaseCallbacks.viewReservation: " + Arrays.toString(args));
+    public static String viewReservation(String[] args) {
+        Reservation r = RESERVATIONS.findByPassengerAndFlight(args[0], Integer.parseInt(args[1]));
+        if (r == null) throw new IllegalArgumentException("Reservation not found");
+
+        User passenger = r.getPassenger();
+        Flight flight = r.getFlight();
+        DateTimeFormatter time = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+        return String.join("\n",
+                "Passenger: " + passenger.getFirstName() + " " + passenger.getLastName(),
+                "Email: " + passenger.getEmail(),
+                "",
+                "Flight: " + flight.getId() + " (" + flight.getAirline() + ")",
+                "Route: " + flight.getOrigin() + " to " + flight.getDestination(),
+                "Departs: " + flight.getDepartureTime().format(time),
+                "Arrives: " + flight.getArrivalTime().format(time),
+                "",
+                "Seats: " + r.getNumSeats(),
+                String.format("Price: $%.2f", r.getPriceCents() / 100.0),
+                "Payment method: " + r.getPaymentStrategy(),
+                "Status: " + r.getStatus());
     }
 
     public static void cancelReservation(String[] args) {
@@ -107,11 +126,17 @@ public final class DatabaseCallbacks {
     }
 
     public static Object[][] listReservations() {
-        User user = currentUser();
-        boolean ownOnly = user != null && user.getRole() == UserRole.CUSTOMER;
+        String[] noFilters = {"", "", "", "", "", ""};
+        return toReservationRows(RESERVATIONS.search(noFilters, ownerEmail()));
+    }
 
-        return RESERVATIONS.findAll().stream()
-                .filter(r -> !ownOnly || r.getPassenger().getEmail().equals(user.getEmail()))
+    private static String ownerEmail() {
+        User user = currentUser();
+        return user != null && user.getRole() == UserRole.CUSTOMER ? user.getEmail() : null;
+    }
+
+    private static Object[][] toReservationRows(List<Reservation> reservations) {
+        return reservations.stream()
                 .map(r -> new Object[]{r.getPassenger().getEmail(), r.getFlight().getId(), r.getNumSeats(),
                         r.getPriceCents() / 100.0, r.getStatus().name(), r.getPaymentStrategy()})
                 .toArray(Object[][]::new);
