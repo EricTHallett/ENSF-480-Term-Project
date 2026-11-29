@@ -109,4 +109,16 @@ public class UserDAO implements DAO<User> {
             }
             return users;
     }
+
+    public User findByEmail(String email) {
+        try (PreparedStatement stmt = dbConnect.prepareStatement(
+                "SELECT * FROM User WHERE email = ? COLLATE NOCASE")) {
+            stmt.setString(1, email);
+            try (ResultSet results = stmt.executeQuery()) {
+                return results.next() ? createFromResultSet(results) : null;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error searching for user", e);
+        }
+    }
 }

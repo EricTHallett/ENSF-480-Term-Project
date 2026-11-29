@@ -12,6 +12,9 @@ import ca.ucalgary.ensf480.flightreservation.control.BookingController;
 import ca.ucalgary.ensf480.flightreservation.domain.Flight;
 import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
+import ca.ucalgary.ensf480.flightreservation.control.CustomerController;
+import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
+import ca.ucalgary.ensf480.flightreservation.domain.User;
 
 public final class DatabaseCallbacks {
 
@@ -21,6 +24,7 @@ public final class DatabaseCallbacks {
     private static final UserDAO USERS = new UserDAO(DB);
     private static final AircraftDAO AIRCRAFT = new AircraftDAO(DB);
     private static final BookingController BOOKINGS = new BookingController(DB);
+    private static final CustomerController CUSTOMERS = new CustomerController(DB);
 
     private DatabaseCallbacks() {}
 
@@ -141,30 +145,49 @@ public final class DatabaseCallbacks {
         return rows.toArray(new Object[0][]);
     }
 
-    public static void addCustomer(String[] args) throws IllegalArgumentException {
-        System.out.println("DatabaseCallbacks.addCustomer: " + Arrays.toString(args));
+    public static void addCustomer(String[] args) {
+        CUSTOMERS.add(args[0], args[1], args[2]);
     }
 
-    public static void viewCustomer(String[] args) {
-        System.out.println("DatabaseCallbacks.viewCustomer: " + Arrays.toString(args));
+    public static void updateCustomer(String[] args) {
+        CUSTOMERS.update(args[0], args[1], args[2]);
+    }
+
+    public static String viewCustomer(String[] args) {
+        User customer = CUSTOMERS.find(args[0]);
+        StringBuilder details = new StringBuilder()
+            .append("Name: ").append(customer.getFirstName()).append(' ').append(customer.getLastName())
+            .append("\nEmail: ").append(customer.getEmail())
+            .append("\nStatus: ").append(customer.isActive() ? "Active" : "Inactive")
+            .append("\n\nBooking history:");
+        
+        List<Reservation> history = RESERVATIONS.findAll().stream()
+            .filter(r -> r.getPassenger() != null && r.getPassenger().getEmail().equals(customer.getEmail()))
+            .toList();
+        if (history.isEmpty()) details.append("\nNone");
+
+        for (Reservation r : history) {
+            details.append(String.format("%nFlight %d: %s to %s, %d seat(s), $%.2f, %s",
+                    r.getFlight().getId(), r.getFlight().getOrigin(), r.getFlight().getDestination(),
+                    r.getNumSeats(), r.getPriceCents() / 100.0, r.getStatus()));
+        }
+        return details.toString();
     }
 
     public static void deactivateCustomer(String[] args) {
-        System.out.println("DatabaseCallbacks.deactivateCustomer: " + Arrays.toString(args));
+        CUSTOMERS.setActive(args[0], false);
     }
 
     public static void reactivateCustomer(String[] args) {
-        System.out.println("DatabaseCallbacks.reactivateCustomer: " + Arrays.toString(args));
+        CUSTOMERS.setActive(args[0], true);
     }
 
-    public static void deleteCustomer(String[] args) {
-        System.out.println("DatabaseCallbacks.deleteCustomer: " + Arrays.toString(args));
-    }
     public static Object[][] listCustomers() {
-        // Placeholder data until a search query is implemented.
-        return USERS.findAll().stream().filter(u -> u.getRole() == UserRole.CUSTOMER)
-                .map(u -> new Object[]{u.getEmail(), u.getRole().name(), u.getFirstName(), u.getLastName(), u.isActive() ? "ACTIVE" : "INACTIVE", u.getPromotionSentOn()})
-                .toArray(Object[][]::new);
+        return USERS.findAll().stream()
+            .filter(u -> u.getRole() == UserRole.CUSTOMER)
+            .map(u -> new Object[]{u.getEmail(), u.getRole().name(), u.getFirstName(), u.getLastName(),
+                 u.isActive(), u.getPromotionSentOn()})
+            .toArray(Object[][]::new);
     }
 
     // Aircraft
