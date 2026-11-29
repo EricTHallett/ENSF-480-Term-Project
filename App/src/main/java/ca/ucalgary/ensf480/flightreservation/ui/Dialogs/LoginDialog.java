@@ -56,6 +56,7 @@ public final class LoginDialog {
 
             try {
                 DatabaseCallbacks.signIn(email.getText(), userRole);
+                showPromotion();
                 return true;
             } catch (IllegalArgumentException e) {
                 JOptionPane.showMessageDialog(null, e.getMessage(), "Sign In Failed", JOptionPane.ERROR_MESSAGE);
@@ -68,5 +69,12 @@ public final class LoginDialog {
             DatabaseCallbacks.addCustomer(values);
             JOptionPane.showMessageDialog(null, "Account created. Sign in with your email.");
         });
+    }
+
+    private static void showPromotion() {
+        String message = DatabaseCallbacks.monthlyPromotion();
+        if (message != null) {
+            JOptionPane.showMessageDialog(null, message, "Monthly Promotion", JOptionPane.INFORMATION_MESSAGE);
+        }
     }
 }
