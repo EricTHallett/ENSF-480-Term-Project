@@ -118,9 +118,7 @@ public final class MainFrame extends JFrame {
 
         JButton clear = new JButton("Clear");
         UiStyle.secondaryButton(clear);
-        clear.addActionListener(e -> {
-            for (JTextField field : fields) field.setText("");
-        });
+        clear.addActionListener(e -> showModule(module));
         fieldsPanel.add(clear);
         
         bar.add(fieldsPanel, BorderLayout.CENTER);
@@ -165,7 +163,7 @@ public final class MainFrame extends JFrame {
                 }
                 try {
                     callback.accept(values);
-                    showModule(module);
+                    if (!label.startsWith("View")) showModule(module);
                 } catch (IllegalArgumentException | IllegalStateException ex) {
                     JOptionPane.showMessageDialog(this, ex.getMessage(), "Action Failed", JOptionPane.ERROR_MESSAGE);
                 }
