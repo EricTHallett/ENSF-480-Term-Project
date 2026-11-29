@@ -14,17 +14,15 @@ public final class LoginDialog {
     public static final String CUSTOMER = "Customer";
     public static final String FLIGHT_AGENT = "Flight Agent";
     public static final String ADMIN = "Admin";
-    // temp: no sign-in. Remove before submission.
-    public static final String SUPER_USER = "Super User";
-
+    
     public static String showDialog() {
-        String[] roles = {CUSTOMER, FLIGHT_AGENT, ADMIN, SUPER_USER};
+        String[] roles = {CUSTOMER, FLIGHT_AGENT, ADMIN};
 
         while (true) {
             String role = (String) JOptionPane.showInputDialog(null, "Select role", "Sign in",
                     JOptionPane.QUESTION_MESSAGE, null, roles, roles[0]);
             if (role == null) return null;
-            if (role.equals(SUPER_USER) || signIn(role)) return role;
+            if (signIn(role)) return role;
         }
     }
 
@@ -45,7 +43,7 @@ public final class LoginDialog {
                 : new String[]{"Sign In", "Back"};
         
         while (true) {
-            int choice = JOptionPane.showOptionDialog(null, panel, role + "Sign In",
+            int choice = JOptionPane.showOptionDialog(null, panel, role + " Sign In",
                     JOptionPane.DEFAULT_OPTION, JOptionPane.PLAIN_MESSAGE, null, options, options[0]);
             if (choice < 0 || options[choice].equals("Back")) return false;
 

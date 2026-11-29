@@ -279,8 +279,4 @@ public final class DatabaseCallbacks {
     public static User currentUser() {
         return LOGIN.getCurrentUser();
     }
-
-    public static void sendPromotion() {
-        System.out.println("DatabaseCallbacks.sendPromotion");
-    }
 }

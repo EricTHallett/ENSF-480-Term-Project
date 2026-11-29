@@ -29,7 +29,6 @@ import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
 import ca.ucalgary.ensf480.flightreservation.ui.Navigation.AdminNavigation;
 import ca.ucalgary.ensf480.flightreservation.ui.Navigation.FlightAgentNavigation;
 import ca.ucalgary.ensf480.flightreservation.ui.Navigation.Navigation;
-import ca.ucalgary.ensf480.flightreservation.ui.Navigation.SuperUserNavigation;
 import ca.ucalgary.ensf480.flightreservation.ui.Navigation.UserNavigation;
 import ca.ucalgary.ensf480.flightreservation.ui.Styling.UiStyle;
 
@@ -55,11 +54,6 @@ public final class MainFrame extends JFrame {
 
             case LoginDialog.ADMIN:
                 navigation = new AdminNavigation(this::showModule, this::logout);
-                userRole = UserRole.SYSTEM_ADMINISTRATOR;
-                break;
-
-            case LoginDialog.SUPER_USER:
-                navigation = new SuperUserNavigation(this::showModule, this::logout);
                 userRole = UserRole.SYSTEM_ADMINISTRATOR;
                 break;
 
