@@ -1,29 +1,24 @@
-package ca.ucalgary.ensf480.flightreservation.database;
+package ca.ucalgary.ensf480.flightreservation.control;
 
 import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.List;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
+import java.util.List;
 import java.util.stream.Collectors;
 
-import ca.ucalgary.ensf480.flightreservation.control.BookingController;
-import ca.ucalgary.ensf480.flightreservation.control.CustomerController;
-import ca.ucalgary.ensf480.flightreservation.control.LoginController;
-import ca.ucalgary.ensf480.flightreservation.control.PromotionController;
+import ca.ucalgary.ensf480.flightreservation.database.AircraftDAO;
+import ca.ucalgary.ensf480.flightreservation.database.DatabaseManager;
+import ca.ucalgary.ensf480.flightreservation.database.FlightDAO;
+import ca.ucalgary.ensf480.flightreservation.database.PaymentDAO;
+import ca.ucalgary.ensf480.flightreservation.database.ReservationDAO;
+import ca.ucalgary.ensf480.flightreservation.database.UserDAO;
 import ca.ucalgary.ensf480.flightreservation.domain.Aircraft;
 import ca.ucalgary.ensf480.flightreservation.domain.Flight;
 import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
 import ca.ucalgary.ensf480.flightreservation.domain.User;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
-import ca.ucalgary.ensf480.flightreservation.control.FlightController;
-import ca.ucalgary.ensf480.flightreservation.control.AircraftController;
 
 public final class DatabaseCallbacks {
 
@@ -174,46 +169,7 @@ public final class DatabaseCallbacks {
 
     // Customers
     public static Object[][] searchCustomers(String[] args) {
-        String sql = """
-                SELECT * FROM User
-                WHERE email LIKE ?
-                AND role LIKE ?
-                AND first_name LIKE ?
-                AND last_name LIKE ?
-                AND CASE WHEN is_active = 1
-                        THEN 'true' ELSE 'false' END LIKE ?
-                AND COALESCE(promotion_sent_on, '') LIKE ?
-                AND role = 'CUSTOMER'
-                """;
-
-
-        ArrayList<Object[]> rows = new ArrayList<>();
-        Connection connection = DatabaseManager.getInstance().getConnection();
-
-        try (PreparedStatement stmt = connection.prepareStatement(sql)) {
-
-            for (int i = 0; i < args.length; i++) {
-                stmt.setString(i + 1, "%" + args[i].trim() + "%");
-            }
-
-            try (ResultSet rs = stmt.executeQuery()) {
-                while (rs.next()) {
-                    rows.add(new Object[]{
-                        rs.getString("email"),
-                        rs.getString("role"),
-                        rs.getString("first_name"),
-                        rs.getString("last_name"),
-                        rs.getBoolean("is_active"),
-                        rs.getString("promotion_sent_on")
-                    });
-                }
-            }
-
-        } catch (SQLException e) {
-            throw new RuntimeException("Failed to retrieve customers", e);
-        }
-
-        return rows.toArray(new Object[0][]);
+        return toCustomerRows(USERS.searchCustomers(args));
     }
 
     public static void addCustomer(String[] args) {
@@ -254,11 +210,16 @@ public final class DatabaseCallbacks {
     }
 
     public static Object[][] listCustomers() {
-        return USERS.findAll().stream()
-            .filter(u -> u.getRole() == UserRole.CUSTOMER)
-            .map(u -> new Object[]{u.getEmail(), u.getRole().name(), u.getFirstName(), u.getLastName(),
-                 u.isActive(), u.getPromotionSentOn()})
-            .toArray(Object[][]::new);
+        return toCustomerRows(USERS.findAll().stream()
+                .filter(u -> u.getRole() == UserRole.CUSTOMER)
+                .toList());
+    }
+
+    private static Object[][] toCustomerRows(List<User> customers) {
+        return customers.stream()
+                .map(u -> new Object[]{u.getEmail(), u.getRole().name(), u.getFirstName(), u.getLastName(),
+                        u.isActive(), u.getPromotionSentOn()})
+                .toArray(Object[][]::new);
     }
 
     // Aircraft

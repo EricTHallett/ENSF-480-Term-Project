@@ -2,7 +2,7 @@ package ca.ucalgary.ensf480.flightreservation.ui.Navigation;
 
 import java.util.function.Consumer;
 
-import ca.ucalgary.ensf480.flightreservation.database.DatabaseCallbacks;
+import ca.ucalgary.ensf480.flightreservation.control.DatabaseCallbacks;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
 import ca.ucalgary.ensf480.flightreservation.ui.Dialogs.UserInfoDialog;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Aircraft.AircraftModule;

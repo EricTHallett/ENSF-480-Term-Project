@@ -6,7 +6,7 @@ import javax.swing.JOptionPane;
 
 import ca.ucalgary.ensf480.flightreservation.ui.Dialogs.AircraftDialog;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
-import ca.ucalgary.ensf480.flightreservation.database.DatabaseCallbacks;
+import ca.ucalgary.ensf480.flightreservation.control.DatabaseCallbacks;
 
 public final class AircraftModule implements Module {
     private final Object[][] actionButtons = {

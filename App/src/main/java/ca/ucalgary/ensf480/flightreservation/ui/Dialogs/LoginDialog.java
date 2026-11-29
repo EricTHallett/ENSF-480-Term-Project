@@ -7,7 +7,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
-import ca.ucalgary.ensf480.flightreservation.database.DatabaseCallbacks;
+import ca.ucalgary.ensf480.flightreservation.control.DatabaseCallbacks;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
 
 public final class LoginDialog {
