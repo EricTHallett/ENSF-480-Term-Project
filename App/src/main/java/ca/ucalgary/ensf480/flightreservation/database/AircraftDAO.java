@@ -6,6 +6,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.sql.Statement;
 
 import ca.ucalgary.ensf480.flightreservation.domain.Aircraft;
 
@@ -24,18 +25,20 @@ public class AircraftDAO implements DAO<Aircraft> {
 
     @Override
     public void add(Aircraft aircraft) throws IllegalArgumentException {
-        try (PreparedStatement stmt = dbConnect.prepareStatement("INSERT INTO AIRCRAFT (id, aircraft_model, seats, is_active) VALUES (?, ?, ?, ?)")) {
-            stmt.setInt(1, aircraft.getId());
-            stmt.setString(2, aircraft.getModel());
-            stmt.setInt(3, aircraft.getSeats());
-            stmt.setInt(4, aircraft.isActive() ? 1 : 0);
+        try (PreparedStatement stmt = dbConnect.prepareStatement(
+                "INSERT INTO Aircraft (aircraft_model, seats, is_active) VALUES (?, ?, ?)",
+                Statement.RETURN_GENERATED_KEYS)) {
+            stmt.setString(1, aircraft.getModel());
+            stmt.setInt(2, aircraft.getSeats());
+            stmt.setInt(3, aircraft.isActive() ? 1 : 0);
             stmt.executeUpdate();
-            stmt.close();
-        }
-        catch (SQLException e) {
+
+            try (ResultSet keys = stmt.getGeneratedKeys()) {
+                if (keys.next()) aircraft.assignId(keys.getInt(1));
+            }
+        } catch (SQLException e) {
             throw new IllegalArgumentException("Error adding aircraft", e);
         }
-
     }
 
     @Override
