@@ -37,7 +37,7 @@ public final class FlightsModule implements Module {
     }
 
     public String[] getSearchFields() {
-        return new String[]{"Flight Id","Airline","Depature Time","Arrival Time","Total Seats","Available Seats","Price","Origin","Destination","Status"};
+        return new String[]{"Flight Id","Airline","Departure Time","Arrival Time","Total Seats","Available Seats","Price","Origin","Destination","Status"};
     }
 
 
@@ -66,7 +66,7 @@ public final class FlightsModule implements Module {
 
     //Call backs here
     public String[] getTableColumns() {
-        return new String[]{"Flight Id","Airline","Depature Time","Arrival Time","Total Seats","Available Seats","Price","Origin","Destination","Status"};
+        return new String[]{"Flight Id","Airline","Departure Time","Arrival Time","Total Seats","Available Seats","Price","Origin","Destination","Status"};
     }
     public Object[][] getTableData() {
         return DatabaseCallbacks.listFlights();
