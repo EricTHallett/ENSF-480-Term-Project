@@ -97,10 +97,14 @@ public final class DatabaseCallbacks {
     }
 
     public static Object[][] listReservations() {
+        User user = currentUser();
+        boolean ownOnly = user != null && user.getRole() == UserRole.CUSTOMER;
+
         return RESERVATIONS.findAll().stream()
-            .map(r -> new Object[]{r.getPassenger().getEmail(), r.getFlight().getId(), r.getNumSeats(),
-                    r.getPriceCents() / 100.0, r.getStatus().name(), r.getPaymentStrategy()})
-            .toArray(Object[][]::new);
+                .filter(r -> !ownOnly || r.getPassenger().getEmail().equals(user.getEmail()))
+                .map(r -> new Object[]{r.getPassenger().getEmail(), r.getFlight().getId(), r.getNumSeats(),
+                        r.getPriceCents() / 100.0, r.getStatus().name(), r.getPaymentStrategy()})
+                .toArray(Object[][]::new);
     }
 
     // Customers
