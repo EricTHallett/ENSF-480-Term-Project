@@ -174,4 +174,16 @@ public class ReservationDAO implements DAO<Reservation> {
             throw new IllegalArgumentException("\"" + value + "\" is not a valid number");
         }
     }
+
+    public boolean hasActiveBookings(int flightId) {
+        try (PreparedStatement stmt = dbConnect.prepareStatement(
+                "SELECT 1 FROM Reservation WHERE flight_id = ? AND status = 'RESERVED' LIMIT 1")) {
+            stmt.setInt(1, flightId);
+            try (ResultSet results = stmt.executeQuery()) {
+                return results.next();
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error cheching bookings for flight " + flightId, e);
+        }
+    }
 }

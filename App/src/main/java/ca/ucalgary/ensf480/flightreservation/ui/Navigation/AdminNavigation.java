@@ -19,7 +19,7 @@ public final class AdminNavigation implements Navigation {
     public Object[][] getButtons() {
         return new Object[][]{
             {"Flights", (Runnable) () -> openModule.accept(new FlightsModule(UserRole.SYSTEM_ADMINISTRATOR))},
-            {"Aircrafts", (Runnable) () -> openModule.accept(new AircraftModule())},
+            {"Aircraft", (Runnable) () -> openModule.accept(new AircraftModule())},
             {"User Info", (Runnable) UserInfoDialog::showDialog},
             {"Logout", logout},
         };

@@ -1,6 +1,7 @@
 package ca.ucalgary.ensf480.flightreservation.ui.Modules.Flights;
 
 import java.util.function.Consumer;
+import javax.swing.JOptionPane;
 
 import ca.ucalgary.ensf480.flightreservation.database.DatabaseCallbacks;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
@@ -17,7 +18,7 @@ public final class FlightsModule implements Module {
                 actionButtons = new Object[][] {
                     {"Add Flight", (Consumer<String[]>) this::addFlight, false},
                     {"Update Flight", (Consumer<String[]>) this::updateFlight},
-                    {"Cancel Flight", (Consumer<String[]>) this::cancelFlight}
+                    {"Remove Flight", (Consumer<String[]>) this::removeFlight}
                 };
                 break;
 
@@ -57,7 +58,11 @@ public final class FlightsModule implements Module {
         FlightDialog.showUpdateDialog(DatabaseCallbacks::updateFlight, args);
     }
 
-    public void cancelFlight(String[] text) { DatabaseCallbacks.cancelFlight(text); }
+    public void removeFlight(String[] row) {
+        int choice = JOptionPane.showConfirmDialog(null, "Remove flight " + row[0] + "?",
+                "Remove Flight", JOptionPane.YES_NO_OPTION);
+        if (choice == JOptionPane.YES_OPTION) DatabaseCallbacks.removeFlight(row);
+    }
 
     public Object[][] searchDatabase(String[] value){
         return DatabaseCallbacks.searchFlight(value);
