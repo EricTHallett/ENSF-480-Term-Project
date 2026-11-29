@@ -32,6 +32,8 @@ import ca.ucalgary.ensf480.flightreservation.ui.Navigation.Navigation;
 import ca.ucalgary.ensf480.flightreservation.ui.Navigation.UserNavigation;
 import ca.ucalgary.ensf480.flightreservation.ui.Styling.UiStyle;
 
+// Context for the Module and Navigation strategies
+
 public final class MainFrame extends JFrame {
     private final Navigation navigation;
 

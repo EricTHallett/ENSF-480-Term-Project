@@ -10,7 +10,7 @@ import ca.ucalgary.ensf480.flightreservation.database.UserDAO;
 import ca.ucalgary.ensf480.flightreservation.domain.Flight;
 import ca.ucalgary.ensf480.flightreservation.domain.Payment;
 import ca.ucalgary.ensf480.flightreservation.domain.Payment.PaymentStatus;
-import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
+import ca.ucalgary.ensf480.flightreservation.domain.PaymentMethod;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
 import ca.ucalgary.ensf480.flightreservation.domain.ReservationStatus;
 import ca.ucalgary.ensf480.flightreservation.domain.User;
@@ -31,7 +31,7 @@ public class BookingController {
         this.payments = new PaymentDAO(db);
     }
 
-    public void book(String email, int flightId, int seats, PaymentStrategy payment) {
+    public void book(String email, int flightId, int seats, PaymentMethod payment) {
         inTransaction(() -> {
             User customer = users.findByEmailAndRole(email, UserRole.CUSTOMER);
             if (customer == null || !customer.isActive()) {
@@ -75,11 +75,11 @@ public class BookingController {
             current.cancel();
             reservations.update(current);
             record(current, current.getPriceCents(), PaymentStatus.REFUNDED);
-            reserve(current.getPassenger(), to, seats, current.getPaymentStrategy());
+            reserve(current.getPassenger(), to, seats, current.getPaymentMethod());
         });
     }
 
-    private void reserve(User customer, Flight flight, int seats, PaymentStrategy payment) {
+    private void reserve(User customer, Flight flight, int seats, PaymentMethod payment) {
         Reservation existing = reservations.findByPassengerAndFlight(customer.getEmail(), flight.getId());
         if (existing != null && existing.getStatus() != ReservationStatus.CANCELLED) {
             throw new IllegalStateException("This customer already has a booking on this flight");

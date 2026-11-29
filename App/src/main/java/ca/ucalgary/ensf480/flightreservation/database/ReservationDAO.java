@@ -9,7 +9,7 @@ import java.util.List;
 import java.util.Objects;
 
 import ca.ucalgary.ensf480.flightreservation.domain.Flight;
-import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
+import ca.ucalgary.ensf480.flightreservation.domain.PaymentMethod;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
 import ca.ucalgary.ensf480.flightreservation.domain.ReservationStatus;
 import ca.ucalgary.ensf480.flightreservation.domain.User;
@@ -39,7 +39,7 @@ public class ReservationDAO implements DAO<Reservation> {
             stmt.setInt(3, reservation.getNumSeats());
             stmt.setInt(4, reservation.getPriceCents());
             stmt.setString(5, reservation.getStatus().name());
-            stmt.setString(6, Objects.toString(reservation.getPaymentStrategy(), null));
+            stmt.setString(6, Objects.toString(reservation.getPaymentMethod(), null));
 
             stmt.executeUpdate();
             stmt.close();
@@ -61,7 +61,7 @@ public class ReservationDAO implements DAO<Reservation> {
             stmt.setInt(1, reservation.getNumSeats());
             stmt.setInt(2, reservation.getPriceCents());
             stmt.setString(3, reservation.getStatus().name());
-            stmt.setString(4, Objects.toString(reservation.getPaymentStrategy(), null));
+            stmt.setString(4, Objects.toString(reservation.getPaymentMethod(), null));
             stmt.setString(5, reservation.getPassenger().getEmail());
             stmt.setInt(6, reservation.getFlight().getId());
 
@@ -81,9 +81,9 @@ public class ReservationDAO implements DAO<Reservation> {
         int priceCents = result.getInt("price_cents");
         ReservationStatus status = ReservationStatus.valueOf(result.getString("status"));
         String strategy = result.getString("payment_strategy");
-        PaymentStrategy paymentStrategy = strategy == null ? null : PaymentStrategy.valueOf(strategy);
+        PaymentMethod paymentMethod = strategy == null ? null : PaymentMethod.valueOf(strategy);
 
-        return new Reservation(passenger, flight, numSeats, priceCents, status, paymentStrategy);
+        return new Reservation(passenger, flight, numSeats, priceCents, status, paymentMethod);
     }
 
     public Reservation findByPassengerAndFlight(String passengerEmail, int flightId) {

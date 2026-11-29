@@ -15,10 +15,12 @@ import ca.ucalgary.ensf480.flightreservation.database.ReservationDAO;
 import ca.ucalgary.ensf480.flightreservation.database.UserDAO;
 import ca.ucalgary.ensf480.flightreservation.domain.Aircraft;
 import ca.ucalgary.ensf480.flightreservation.domain.Flight;
-import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
+import ca.ucalgary.ensf480.flightreservation.domain.PaymentMethod;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
 import ca.ucalgary.ensf480.flightreservation.domain.User;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
+
+// Design pattern: Facade. The UI's single entry point to the controllers and DAOs.
 
 public final class DatabaseCallbacks {
 
@@ -87,7 +89,7 @@ public final class DatabaseCallbacks {
 
     public static void bookFlight(String[] args) {
         int flightId = parseNumber(args[0], "Flight ID");
-        BOOKINGS.book(args[1].trim().toLowerCase(), flightId, parseSeats(args[2]), PaymentStrategy.valueOf(args[3]));
+        BOOKINGS.book(args[1].trim().toLowerCase(), flightId, parseSeats(args[2]), PaymentMethod.valueOf(args[3]));
     }
 
     public static void modifyReservation(String[] args) {
@@ -139,7 +141,7 @@ public final class DatabaseCallbacks {
             "",
             "Seats: " + r.getNumSeats(),
             String.format("Price: $%.2f", r.getPriceCents() / 100.0),
-            "Payment method: " + r.getPaymentStrategy(),
+            "Payment method: " + r.getPaymentMethod(),
             "Status: " + r.getStatus(),
             "",
             "Payment history:",
@@ -163,7 +165,7 @@ public final class DatabaseCallbacks {
     private static Object[][] toReservationRows(List<Reservation> reservations) {
         return reservations.stream()
                 .map(r -> new Object[]{r.getPassenger().getEmail(), r.getFlight().getId(), r.getNumSeats(),
-                        r.getPriceCents() / 100.0, r.getStatus().name(), r.getPaymentStrategy()})
+                        r.getPriceCents() / 100.0, r.getStatus().name(), r.getPaymentMethod()})
                 .toArray(Object[][]::new);
     }
 

@@ -10,7 +10,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import ca.ucalgary.ensf480.flightreservation.control.DatabaseCallbacks;
-import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
+import ca.ucalgary.ensf480.flightreservation.domain.PaymentMethod;
 import ca.ucalgary.ensf480.flightreservation.domain.User;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
 
@@ -18,7 +18,7 @@ public final class BookingDialog {
     public static void showDialog(String flightId, Consumer<String[]> callback) {
         JTextField email = new JTextField(20);
         JTextField seats = new JTextField("1", 20);
-        JComboBox<PaymentStrategy> payment = new JComboBox<>(PaymentStrategy.values());
+        JComboBox<PaymentMethod> payment = new JComboBox<>(PaymentMethod.values());
         User user = DatabaseCallbacks.currentUser();
         if (user != null && user.getRole() == UserRole.CUSTOMER) {
             email.setText(user.getEmail());

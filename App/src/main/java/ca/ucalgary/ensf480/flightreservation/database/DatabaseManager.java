@@ -6,6 +6,9 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 import java.sql.Statement;
 
+// Design pattern: Singleton. The private constructor and getInstance()
+// give the whole application one shared database connection.
+
 public class DatabaseManager {
     private static DatabaseManager instance;
 

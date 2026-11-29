@@ -11,7 +11,7 @@ import java.util.List;
 
 import ca.ucalgary.ensf480.flightreservation.domain.Payment;
 import ca.ucalgary.ensf480.flightreservation.domain.Payment.PaymentStatus;
-import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
+import ca.ucalgary.ensf480.flightreservation.domain.PaymentMethod;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
 
 
@@ -65,7 +65,7 @@ public class PaymentDAO implements DAO<Payment> {
             result.getString("passenger_email"), result.getInt("flight_id"));
         
         return new Payment(result.getInt("id"), reservation, result.getInt("amount_cents"),
-                PaymentStrategy.valueOf(result.getString("method")),
+                PaymentMethod.valueOf(result.getString("method")),
                 PaymentStatus.valueOf(result.getString("status")),
                 LocalDateTime.parse(result.getString("created_at")));
     }
