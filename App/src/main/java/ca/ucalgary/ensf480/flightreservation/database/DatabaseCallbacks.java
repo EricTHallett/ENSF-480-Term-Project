@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.time.format.DateTimeFormatter;
 
 import ca.ucalgary.ensf480.flightreservation.control.BookingController;
 import ca.ucalgary.ensf480.flightreservation.control.CustomerController;
@@ -69,42 +70,74 @@ public final class DatabaseCallbacks {
     }
 
     public static void bookFlight(String[] args) {
-        int seats;
-        try {
-            seats = Integer.parseInt(args[2]);
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Seats must be a whole number");
-        }
-        if (seats < 1) throw new IllegalArgumentException("Book at least one seat");
+        int flightId = parseNumber(args[0], "Flight ID");
+        BOOKINGS.book(args[1].trim().toLowerCase(), flightId, parseSeats(args[2]), PaymentStrategy.valueOf(args[3]));
+    }
 
-        BOOKINGS.book(args[1], Integer.parseInt(args[0]), seats, PaymentStrategy.valueOf(args[3]));
+    public static void modifyReservation(String[] args) {
+        BOOKINGS.modify(args[0], parseNumber(args[1], "Flight ID"),
+                parseNumber(args[2], "Flight ID"), parseSeats(args[3]));
+    }
+
+    public static int parseSeats(String text) {
+        int seats = parseNumber(text, "Seats");
+        if (seats < 1) throw new IllegalArgumentException("Book at least one seat");
+        return seats;
+    }
+
+    public static int parseNumber(String text, String name) {
+        try {
+            return Integer.parseInt(text);
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException(name + " must be a whole number");
+        }
     }
 
     // Reservations
 
     public static Object[][] searchReservation(String[] args) {
-        System.out.println("DatabaseCallbacks.searchReservations: " + Arrays.toString(args));
-        return new Object[0][0];
+        return toReservationRows(RESERVATIONS.search(args, ownerEmail()));
     }
 
-    public static void viewReservation(String[] args) {
-        System.out.println("DatabaseCallbacks.viewReservation: " + Arrays.toString(args));
+    public static String viewReservation(String[] args) {
+        Reservation r = RESERVATIONS.findByPassengerAndFlight(args[0], Integer.parseInt(args[1]));
+        if (r == null) throw new IllegalArgumentException("Reservation not found");
+
+        User passenger = r.getPassenger();
+        Flight flight = r.getFlight();
+        DateTimeFormatter time = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+
+        return String.join("\n",
+                "Passenger: " + passenger.getFirstName() + " " + passenger.getLastName(),
+                "Email: " + passenger.getEmail(),
+                "",
+                "Flight: " + flight.getId() + " (" + flight.getAirline() + ")",
+                "Route: " + flight.getOrigin() + " to " + flight.getDestination(),
+                "Departs: " + flight.getDepartureTime().format(time),
+                "Arrives: " + flight.getArrivalTime().format(time),
+                "",
+                "Seats: " + r.getNumSeats(),
+                String.format("Price: $%.2f", r.getPriceCents() / 100.0),
+                "Payment method: " + r.getPaymentStrategy(),
+                "Status: " + r.getStatus());
     }
 
     public static void cancelReservation(String[] args) {
         BOOKINGS.cancel(args[0], Integer.parseInt(args[1]));
     }
 
-    public static void removeReservation(String[] args) {
-        System.out.println("DatabaseCallbacks.removeReservation: " + Arrays.toString(args));
+    public static Object[][] listReservations() {
+        String[] noFilters = {"", "", "", "", "", ""};
+        return toReservationRows(RESERVATIONS.search(noFilters, ownerEmail()));
     }
 
-    public static Object[][] listReservations() {
+    private static String ownerEmail() {
         User user = currentUser();
-        boolean ownOnly = user != null && user.getRole() == UserRole.CUSTOMER;
+        return user != null && user.getRole() == UserRole.CUSTOMER ? user.getEmail() : null;
+    }
 
-        return RESERVATIONS.findAll().stream()
-                .filter(r -> !ownOnly || r.getPassenger().getEmail().equals(user.getEmail()))
+    private static Object[][] toReservationRows(List<Reservation> reservations) {
+        return reservations.stream()
                 .map(r -> new Object[]{r.getPassenger().getEmail(), r.getFlight().getId(), r.getNumSeats(),
                         r.getPriceCents() / 100.0, r.getStatus().name(), r.getPaymentStrategy()})
                 .toArray(Object[][]::new);

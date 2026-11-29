@@ -66,7 +66,7 @@ public final class MainFrame extends JFrame {
         page.setBackground(Color.WHITE);
         page.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
         //JTable table = new JTable(new Object[0][0], module.getTableColumns());
-        JTable table = new JTable(module.getTableData(), module.getTableColumns());
+        JTable table = new JTable(readOnlyModel(module.getTableData(), module.getTableColumns()));
         UiStyle.table(table);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
@@ -105,7 +105,7 @@ public final class MainFrame extends JFrame {
                     .map(JTextField::getText)
                     .toArray(String[]::new);
             try {
-                table.setModel(new DefaultTableModel(
+                table.setModel(readOnlyModel(
                         module.searchDatabase(values),
                         module.getTableColumns()
                 ));
@@ -118,9 +118,7 @@ public final class MainFrame extends JFrame {
 
         JButton clear = new JButton("Clear");
         UiStyle.secondaryButton(clear);
-        clear.addActionListener(e -> {
-            for (JTextField field : fields) field.setText("");
-        });
+        clear.addActionListener(e -> showModule(module));
         fieldsPanel.add(clear);
         
         bar.add(fieldsPanel, BorderLayout.CENTER);
@@ -165,7 +163,7 @@ public final class MainFrame extends JFrame {
                 }
                 try {
                     callback.accept(values);
-                    showModule(module);
+                    if (!label.startsWith("View")) showModule(module);
                 } catch (IllegalArgumentException | IllegalStateException ex) {
                     JOptionPane.showMessageDialog(this, ex.getMessage(), "Action Failed", JOptionPane.ERROR_MESSAGE);
                 }
@@ -220,9 +218,17 @@ public final class MainFrame extends JFrame {
 
         return bar;
     }
+
     public void logout() {
         dispose();
         DatabaseCallbacks.signOut();
         new MainFrame().setVisible(true);
+    }
+
+    private static DefaultTableModel readOnlyModel(Object[][] rows, String[] columns) {
+        return new DefaultTableModel(rows, columns) {
+            @Override
+            public boolean isCellEditable(int row, int column) { return false; }
+        };
     }
 }

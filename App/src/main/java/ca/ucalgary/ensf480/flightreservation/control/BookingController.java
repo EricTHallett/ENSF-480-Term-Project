@@ -36,16 +36,50 @@ public class BookingController {
             Flight flight = flights.findById(flightId);
             if (flight == null) throw new IllegalArgumentException("Flight " + flightId + " not found");
 
-            Reservation existing = reservations.findByPassengerAndFlight(email, flightId);
-            if (existing != null && existing.getStatus() != ReservationStatus.CANCELLED) {
-                throw new IllegalStateException("This customer already has a booking on this flight");
+            reserve(customer, flight, seats, payment);
+        });
+    }
+
+    public void modify(String email, int flightId, int newFlightId, int seats) {
+        inTransaction(() -> {
+            Reservation current = reservations.findByPassengerAndFlight(email, flightId);
+            if (current == null) throw new IllegalArgumentException("Reservation not found");
+            if (current.getStatus() != ReservationStatus.RESERVED) {
+                throw new IllegalStateException("Only active reservations can be modified");
+            }
+            if (current.getFlight().hasDeparted()) throw new IllegalStateException("This flight has already departed");
+
+            if (newFlightId == flightId) {
+                if (seats == current.getNumSeats()) throw new IllegalStateException("Nothing to change");
+                current.changeSeats(seats);
+                reservations.update(current);
+                return;
             }
 
-            Reservation booking = new Reservation(customer, flight, seats, ReservationStatus.RESERVED, payment);
+            Flight from = current.getFlight();
+            Flight to = flights.findById(newFlightId);
+            if (to == null) throw new IllegalArgumentException("Flight " + newFlightId + " not found");
+            if (!to.getOrigin().equalsIgnoreCase(from.getOrigin())
+                    || !to.getDestination().equalsIgnoreCase(from.getDestination())) {
+                throw new IllegalArgumentException("The new flight must have the same origin and destination");
+            }
 
-            if (existing == null) reservations.add(booking);
-            else reservations.update(booking);
+            current.cancel();
+            reservations.update(current);
+            reserve(current.getPassenger(), to, seats, current.getPaymentStrategy());
         });
+    }
+
+    private void reserve(User customer, Flight flight, int seats, PaymentStrategy payment) {
+        Reservation existing = reservations.findByPassengerAndFlight(customer.getEmail(), flight.getId());
+        if (existing != null && existing.getStatus() != ReservationStatus.CANCELLED) {
+            throw new IllegalStateException("This customer already has a booking on this flight");
+        }
+
+        Reservation booking = new Reservation(customer, flight, seats, ReservationStatus.RESERVED, payment);
+
+        if (existing == null) reservations.add(booking);
+        else reservations.update(booking);
     }
 
     public void cancel(String email, int flightId) {

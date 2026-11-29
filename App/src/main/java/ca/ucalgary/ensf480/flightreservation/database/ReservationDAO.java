@@ -124,4 +124,54 @@ public class ReservationDAO implements DAO<Reservation> {
         }
         return reservations;
     }
+
+    private static final String[] SEARCH_FILTERS = {
+        "passenger_email LIKE ?",
+        "flight_id = ?",
+        "num_seats = ?",
+        "price_cents <= ?",
+        "status LIKE ?",
+        "payment_strategy LIKE ?"
+    };
+
+    public List<Reservation> search(String[] values, String ownerEmail) {
+        StringBuilder sql = new StringBuilder("SELECT * FROM Reservation WHERE 1 = 1");
+        List<Object> params = new ArrayList<>();
+
+        if (ownerEmail != null) {
+            sql.append(" AND passenger_email = ?");
+            params.add(ownerEmail);
+        }
+        for (int i = 0; i < SEARCH_FILTERS.length; i++) {
+            String value = values[i].trim();
+            if (value.isEmpty()) continue;
+            sql.append(" AND ").append(SEARCH_FILTERS[i]);
+            params.add(toParameter(i, value));
+        }
+        sql.append(" ORDER BY passenger_email, flight_id");
+
+        List<Reservation> reservations = new ArrayList<>();
+        try (PreparedStatement stmt = dbConnect.prepareStatement(sql.toString())) {
+            for (int i = 0; i < params.size(); i++) stmt.setObject(i + 1, params.get(i));
+
+            try (ResultSet results = stmt.executeQuery()) {
+                while (results.next()) reservations.add(createFromResultSet(results));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error searching reservations", e);
+        }
+        return reservations;
+    }
+
+    private static Object toParameter(int field, String value) {
+        try {
+            return switch (field) {
+                case 1, 2 -> Integer.parseInt(value);
+                case 3 -> Math.round(Double.parseDouble(value) * 100);
+                default -> "%" + value + "%";
+            };
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("\"" + value + "\" is not a valid number");
+        }
+    }
 }

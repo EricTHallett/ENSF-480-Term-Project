@@ -83,4 +83,15 @@ public class Reservation {
         flight.releaseSeats(numSeats);
         status = ReservationStatus.CANCELLED;
     }
+
+    public void changeSeats(int newCount) {
+        if (newCount < 1) throw new IllegalArgumentException("Book at least one seat");
+
+        if (newCount > numSeats) {
+            if (!flight.isBookable()) throw new IllegalStateException("No more seats can be added on this flight");
+            addSeats(newCount - numSeats);
+        } else if (newCount < numSeats) {
+            removeSeats(numSeats - newCount);
+        }
+    }
 }
