@@ -44,7 +44,7 @@ public final class BookingDialog {
             try {
                 callback.accept(values);
                 JOptionPane.showMessageDialog(null, "Booking confirmed\nFlight: " + flightId +
-                        "\nCustomer: " + values[1] + "\nSeats: " + values[2] + "\nPayment: " + values[3]);
+                    "\nCustomer: " + values[1] + "\nSeats: " + values[2] + "\nPayment: Paid (" + values[3] + ")");
                 return;
             } catch (IllegalArgumentException | IllegalStateException e) {
                 JOptionPane.showMessageDialog(panel, e.getMessage(),
