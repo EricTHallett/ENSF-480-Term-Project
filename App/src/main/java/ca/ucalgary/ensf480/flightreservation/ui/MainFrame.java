@@ -21,7 +21,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
-import ca.ucalgary.ensf480.flightreservation.database.DatabaseCallbacks;
+import ca.ucalgary.ensf480.flightreservation.control.DatabaseCallbacks;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
 import ca.ucalgary.ensf480.flightreservation.ui.Dialogs.LoginDialog;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Flights.FlightsModule;

@@ -121,4 +121,32 @@ public class UserDAO implements DAO<User> {
             throw new RuntimeException("Error searching for user", e);
         }
     }
+
+    public List<User> searchCustomers(String[] filters) {
+        String sql = """
+                SELECT * FROM User
+                WHERE email LIKE ?
+                AND role LIKE ?
+                AND first_name LIKE ?
+                AND last_name LIKE ?
+                AND CASE WHEN is_active = 1 THEN 'true' ELSE 'false' END LIKE ?
+                AND COALESCE(promotion_sent_on, '') LIKE ?
+                AND role = 'CUSTOMER' 
+                ORDER BY email
+                """;
+        
+        List<User> customers = new ArrayList<>();
+        try (PreparedStatement stmt = dbConnect.prepareStatement(sql)) {
+            for (int i = 0; i < filters.length; i++) {
+                stmt.setString(i + 1, "%" + filters[i].trim() + "%");
+            }
+
+            try (ResultSet results = stmt.executeQuery()) {
+                while (results.next()) customers.add(createFromResultSet(results));
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Error searching customers", e);
+        }
+        return customers;
+    }
 }
