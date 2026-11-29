@@ -11,6 +11,7 @@ import java.util.List;
 import ca.ucalgary.ensf480.flightreservation.control.BookingController;
 import ca.ucalgary.ensf480.flightreservation.control.CustomerController;
 import ca.ucalgary.ensf480.flightreservation.control.LoginController;
+import ca.ucalgary.ensf480.flightreservation.control.PromotionController;
 import ca.ucalgary.ensf480.flightreservation.domain.Flight;
 import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
@@ -27,6 +28,7 @@ public final class DatabaseCallbacks {
     private static final BookingController BOOKINGS = new BookingController(DB);
     private static final CustomerController CUSTOMERS = new CustomerController(DB);
     private static final LoginController LOGIN = new LoginController(DB);
+    private static final PromotionController PROMOTIONS = new PromotionController(DB);
 
     private DatabaseCallbacks() {}
 
@@ -237,6 +239,10 @@ public final class DatabaseCallbacks {
 
     public static void signOut() {
         LOGIN.signOut();
+    }
+
+    public static String monthlyPromotion() {
+        return PROMOTIONS.claimMonthlyPromotion(currentUser());
     }
 
     public static User currentUser() {
