@@ -22,7 +22,10 @@ public final class ReservationsModule implements Module {
 
     public Object[][] getActionButtonArray() { return actionButtons; }
 
-    public void viewReservation(String[] args) { DatabaseCallbacks.viewReservation(args); }
+    public void viewReservation(String[] row) {
+        JOptionPane.showMessageDialog(null, DatabaseCallbacks.viewReservation(row),
+                "Reservation Details", JOptionPane.PLAIN_MESSAGE);
+    }
     
     public void cancelReservation(String[] args) {
         int choice = JOptionPane.showConfirmDialog(null, "Cancel the booking for " + args[0] + " on flight " + args[1] + "?",
