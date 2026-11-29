@@ -9,6 +9,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 
 import ca.ucalgary.ensf480.flightreservation.control.BookingController;
 import ca.ucalgary.ensf480.flightreservation.control.CustomerController;
@@ -20,7 +21,7 @@ import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
 import ca.ucalgary.ensf480.flightreservation.domain.User;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
-import ca.ucalgary.ensf480.flightreservation.domain.Flight.FlightStatus;
+import ca.ucalgary.ensf480.flightreservation.control.FlightController;
 
 public final class DatabaseCallbacks {
 
@@ -33,6 +34,7 @@ public final class DatabaseCallbacks {
     private static final CustomerController CUSTOMERS = new CustomerController(DB);
     private static final LoginController LOGIN = new LoginController(DB);
     private static final PromotionController PROMOTIONS = new PromotionController(DB);
+    private static final FlightController FLIGHT_MANAGER = new FlightController(DB);
 
     private DatabaseCallbacks() {}
 
@@ -42,26 +44,34 @@ public final class DatabaseCallbacks {
         return toFlightRows(FLIGHTS.search(args));
     }
 
-    public static void addFlight(String[] args) throws IllegalArgumentException {
-        FLIGHTS.add(new Flight(0, args[0], args[1], args[2], LocalDateTime.parse(args[3]),
-                LocalDateTime.parse(args[4]), Double.parseDouble(args[5]), Integer.parseInt(args[6])));
+    public static void addFlight(String[] args) {
+        FLIGHT_MANAGER.add(args[0], args[1], args[2], parseTime(args[3]), parseTime(args[4]),
+                parsePrice(args[5]), parseNumber(args[6], "AircraftId"));
     }
 
-    public static void updateFlight(String[] args) throws IllegalArgumentException {
-        Flight flight = FLIGHTS.findById(Integer.parseInt(args[0]));
-        flight.setAirline(args[1]);
-        flight.setOrigin(args[2]);
-        flight.setDestination(args[3]);
-        flight.setDepartureTime(LocalDateTime.parse(args[4]));
-        flight.setArrivalTime(LocalDateTime.parse(args[5]));
-        flight.setPrice(Double.parseDouble(args[6]));
-        FLIGHTS.update(flight);
+    public static void updateFlight(String[] args) {
+        FLIGHT_MANAGER.update(parseNumber(args[0], "Flight ID"), args[1], args[2], args[3],
+                parseTime(args[4]), parseTime(args[5]), parsePrice(args[6]));
     }
 
-    public static void cancelFlight(String[] args) throws IllegalArgumentException {
-        Flight flight = FLIGHTS.findById(Integer.parseInt(args[0]));
-        flight.setStatus(FlightStatus.REMOVED);
-        FLIGHTS.update(flight);
+    public static void removeFlight(String[] args) {
+        FLIGHT_MANAGER.remove(parseNumber(args[0], "Flight ID"));
+    }
+
+    public static LocalDateTime parseTime(String text) {
+        try {
+            return LocalDateTime.parse(text.trim().replace(' ', 'T'));
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException("Enter times as YYYY-MM-DD HH:MM");
+        }
+    }
+
+    private static double parsePrice(String text) {
+        try {
+            return Double.parseDouble(text.trim());
+        } catch (NumberFormatException e) {
+            throw new IllegalArgumentException("Price must be a number");
+        }
     }
 
     public static Object[][] listFlights() {

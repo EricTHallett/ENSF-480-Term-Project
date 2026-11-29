@@ -1,4 +1,5 @@
 package ca.ucalgary.ensf480.flightreservation.domain;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class Flight {
@@ -19,22 +20,17 @@ public class Flight {
     private FlightStatus status;
 
     public Flight(int flightId, String airline, String origin, String destination,
-            LocalDateTime departureTime, LocalDateTime arrivalTime, double price, int totalSeats) throws IllegalArgumentException {
-        requireText(airline, "Airline");
-        requireText(origin, "Origin");
-        requireText(destination, "Destination"); 
-        if (totalSeats < 1)
-            throw new IllegalArgumentException("Total seats must be at least 1");
-        if (departureTime == null || arrivalTime == null)
-            throw new IllegalArgumentException("Departure or arrival time cannot be null");
+            LocalDateTime departureTime, LocalDateTime arrivalTime, double price, int totalSeats) {
+        validate(airline, origin, destination, departureTime, arrivalTime, price);
+        if (totalSeats < 1) throw new IllegalArgumentException("Total seats must be at least 1");
 
         this.flightId = flightId;
         this.airline = airline;
-        setOrigin(origin);
-        setDestination(destination);
-        setDepartureTime(departureTime);
-        setArrivalTime(arrivalTime);
-        setPrice(price);
+        this.origin = origin;
+        this.destination = destination;
+        this.departureTime = departureTime;
+        this.arrivalTime = arrivalTime;
+        this.price = price;
         this.totalSeats = totalSeats;
         this.availableSeats = totalSeats;
         this.status = FlightStatus.SCHEDULED;
@@ -106,23 +102,20 @@ public class Flight {
         return flightId;
     }
 
-    // admin modifies flight (reschedule or delay)
-    public void updateSchedule(LocalDateTime newDeparture, LocalDateTime newArrival) {
+    // admin edit: checks and applies all the new values together
+    public void updateDetails(String airline, String origin, String destination,
+            LocalDateTime departureTime, LocalDateTime arrivalTime, double price) {
         requireEditable();
-        if (newArrival.isBefore(newDeparture))
-            throw new IllegalArgumentException("Departure time must be before arrival time");
-        this.departureTime = newDeparture;
-        this.arrivalTime = newArrival;
-    }
+        validate(airline, origin, destination, departureTime, arrivalTime, price);
 
-    // admin function to change fare (?)
-    public void setPrice(double newPrice) {
-        requireEditable();
-        if (newPrice < 0)
-            throw new IllegalArgumentException("Price must not be negative"); 
-        this.price = newPrice;
+        this.airline = airline;
+        this.origin = origin;
+        this.destination = destination;
+        this.departureTime = departureTime;
+        this.arrivalTime = arrivalTime;
+        this.price = price;
     }
-
+    
     public boolean hasDeparted() {
         return !departureTime.isAfter(LocalDateTime.now());
     }
@@ -186,44 +179,19 @@ public class Flight {
             throw new IllegalArgumentException(fieldName + " must not be blank");
     }
 
+    private static void validate(String airline, String origin, String destination,
+            LocalDateTime departureTime, LocalDateTime arrivalTime, double price) {
+        requireText(airline, "Airline");
+        requireText(origin, "Origin");
+        requireText(destination, "Destination");
+        if (origin.equalsIgnoreCase(destination)) throw new IllegalArgumentException("Origin and destination cannot be the same");
+        if (departureTime == null || arrivalTime == null) throw new IllegalArgumentException("Departure or arrival time cannot be null");
+        if (arrivalTime.isBefore(departureTime)) throw new IllegalArgumentException("Arrival time cannot be before departure time");
+        if (!Double.isFinite(price) || price < 0) throw new IllegalArgumentException("Price must be zero or more");
+    }
+
     private void requireEditable() {
         if (status == FlightStatus.REMOVED || status == FlightStatus.DEPARTED)
             throw new IllegalArgumentException("Cannot modify REMOVED or DEPARTED flights");
-    }
-
-    public void setAirline(String airline) {
-        this.airline = airline;
-    }
-
-    public void setOrigin(String origin) {
-        if (origin.equalsIgnoreCase(destination))
-            throw new IllegalArgumentException("Origin and destination cannot be the same");
-        this.origin = origin;
-    }
-
-    public void setDestination(String destination) {
-        if (origin.equalsIgnoreCase(destination))
-            throw new IllegalArgumentException("Origin and destination cannot be the same");
-        this.destination = destination;
-    }
-
-    public void setDepartureTime(LocalDateTime departureTime) { 
-        if (arrivalTime != null && departureTime != null && arrivalTime.isBefore(departureTime))
-            throw new IllegalArgumentException("Arrival time cannot be before departure time");
-        this.departureTime = departureTime;
-    }
-
-    public void setArrivalTime(LocalDateTime arrivalTime) {
-        if (arrivalTime != null && departureTime != null && arrivalTime.isBefore(departureTime))
-            throw new IllegalArgumentException("Arrival time cannot be before departure time");
-        this.arrivalTime = arrivalTime;
-    }
-
-    public void setAvailableSeats(int availableSeats) {
-        this.availableSeats = availableSeats;
-    }
-
-    public void setStatus(FlightStatus status) {
-        this.status = status;
     }
 }
