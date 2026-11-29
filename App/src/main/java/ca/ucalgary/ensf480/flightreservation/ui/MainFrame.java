@@ -22,6 +22,7 @@ import javax.swing.SwingConstants;
 import javax.swing.table.DefaultTableModel;
 
 import ca.ucalgary.ensf480.flightreservation.database.DatabaseCallbacks;
+import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
 import ca.ucalgary.ensf480.flightreservation.ui.Dialogs.LoginDialog;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Flights.FlightsModule;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
@@ -44,14 +45,31 @@ public final class MainFrame extends JFrame {
         String role = LoginDialog.showDialog();
         if (role == null) System.exit(0);
 
-        navigation = switch (role) {
-            case LoginDialog.FLIGHT_AGENT -> new FlightAgentNavigation(this::showModule, this::logout);
-            case LoginDialog.ADMIN -> new AdminNavigation(this::showModule, this::logout);
-            case LoginDialog.SUPER_USER -> new SuperUserNavigation(this::showModule, this::logout);
-            default -> new UserNavigation(this::showModule, this::logout);
+        UserRole userRole;
+
+        switch (role) {
+            case LoginDialog.FLIGHT_AGENT:
+                navigation = new FlightAgentNavigation(this::showModule, this::logout);
+                userRole = UserRole.FLIGHT_AGENT;
+                break;
+
+            case LoginDialog.ADMIN:
+                navigation = new AdminNavigation(this::showModule, this::logout);
+                userRole = UserRole.SYSTEM_ADMINISTRATOR;
+                break;
+
+            case LoginDialog.SUPER_USER:
+                navigation = new SuperUserNavigation(this::showModule, this::logout);
+                userRole = UserRole.SYSTEM_ADMINISTRATOR;
+                break;
+
+            default:
+                navigation = new UserNavigation(this::showModule, this::logout);
+                userRole = UserRole.CUSTOMER;
+                break;
         };
 
-        showModule(new FlightsModule());
+        showModule(new FlightsModule(userRole));
     }
 
     private void showModule(Module module) {
@@ -118,9 +136,7 @@ public final class MainFrame extends JFrame {
 
         JButton clear = new JButton("Clear");
         UiStyle.secondaryButton(clear);
-        clear.addActionListener(e -> {
-            for (JTextField field : fields) field.setText("");
-        });
+        clear.addActionListener(e -> showModule(module));
         fieldsPanel.add(clear);
         
         bar.add(fieldsPanel, BorderLayout.CENTER);
@@ -165,7 +181,7 @@ public final class MainFrame extends JFrame {
                 }
                 try {
                     callback.accept(values);
-                    showModule(module);
+                    if (!label.startsWith("View")) showModule(module);
                 } catch (IllegalArgumentException | IllegalStateException ex) {
                     JOptionPane.showMessageDialog(this, ex.getMessage(), "Action Failed", JOptionPane.ERROR_MESSAGE);
                 }
