@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 
 import ca.ucalgary.ensf480.flightreservation.control.BookingController;
@@ -19,6 +20,7 @@ import ca.ucalgary.ensf480.flightreservation.domain.PaymentStrategy;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
 import ca.ucalgary.ensf480.flightreservation.domain.User;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
+import ca.ucalgary.ensf480.flightreservation.domain.Flight.FlightStatus;
 
 public final class DatabaseCallbacks {
 
@@ -41,20 +43,25 @@ public final class DatabaseCallbacks {
     }
 
     public static void addFlight(String[] args) throws IllegalArgumentException {
-        throw new IllegalArgumentException("This is a test");
-        //System.out.println("DatabaseCallbacks.addFlight: " + Arrays.toString(args));
+        FLIGHTS.add(new Flight(0, args[0], args[1], args[2], LocalDateTime.parse(args[3]),
+                LocalDateTime.parse(args[4]), Double.parseDouble(args[5]), Integer.parseInt(args[6])));
     }
 
-    public static void removeFlight(String[] args) {
-        System.out.println("DatabaseCallbacks.removeFlight: " + Arrays.toString(args));
+    public static void updateFlight(String[] args) throws IllegalArgumentException {
+        Flight flight = FLIGHTS.findById(Integer.parseInt(args[0]));
+        flight.setAirline(args[1]);
+        flight.setOrigin(args[2]);
+        flight.setDestination(args[3]);
+        flight.setDepartureTime(LocalDateTime.parse(args[4]));
+        flight.setArrivalTime(LocalDateTime.parse(args[5]));
+        flight.setPrice(Double.parseDouble(args[6]));
+        FLIGHTS.update(flight);
     }
 
-    public static void updateFlight(String[] args) {
-        System.out.println("DatabaseCallbacks.updateFlight: " + Arrays.toString(args));
-    }
-
-    public static void cancelFlight(String[] args) {
-        System.out.println("DatabaseCallbacks.cancelFlight: " + Arrays.toString(args));
+    public static void cancelFlight(String[] args) throws IllegalArgumentException {
+        Flight flight = FLIGHTS.findById(Integer.parseInt(args[0]));
+        flight.setStatus(FlightStatus.REMOVED);
+        FLIGHTS.update(flight);
     }
 
     public static Object[][] listFlights() {
