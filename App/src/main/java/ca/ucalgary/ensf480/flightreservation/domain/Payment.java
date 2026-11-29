@@ -8,7 +8,7 @@ public class Payment {
         PAID, REFUNDED
     }
 
-    public int paymentId;
+    private int paymentId;
     private final Reservation reservation;
     private final int amountCents;
     private final PaymentStrategy method;
