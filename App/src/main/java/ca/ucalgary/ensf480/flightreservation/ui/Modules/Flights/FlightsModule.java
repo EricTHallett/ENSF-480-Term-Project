@@ -16,7 +16,6 @@ public final class FlightsModule implements Module {
             case SYSTEM_ADMINISTRATOR:
                 actionButtons = new Object[][] {
                     {"Add Flight", (Consumer<String[]>) this::addFlight, false},
-                    {"Remove Flight", (Consumer<String[]>) this::removeFlight},
                     {"Update Flight", (Consumer<String[]>) this::updateFlight},
                     {"Cancel Flight", (Consumer<String[]>) this::cancelFlight}
                 };
@@ -52,10 +51,11 @@ public final class FlightsModule implements Module {
     }
 
     public void addFlight(String[] args) {
-        FlightDialog.showDialog(DatabaseCallbacks::addFlight, this);
+        FlightDialog.showAddDialog(DatabaseCallbacks::addFlight);
     }
-    public void removeFlight(String[] text) { DatabaseCallbacks.removeFlight(text); }
-    public void updateFlight(String[] text) { DatabaseCallbacks.updateFlight(text); }
+    public void updateFlight(String[] args) { 
+        FlightDialog.showUpdateDialog(DatabaseCallbacks::updateFlight, args);
+    }
 
     public void cancelFlight(String[] text) { DatabaseCallbacks.cancelFlight(text); }
 

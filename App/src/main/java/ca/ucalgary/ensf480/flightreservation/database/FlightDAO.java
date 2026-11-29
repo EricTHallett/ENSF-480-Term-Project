@@ -37,7 +37,7 @@ public class FlightDAO implements DAO<Flight> {
     }
 
     @Override
-    public void add(Flight flight) {
+    public void add(Flight flight) throws IllegalArgumentException {
         try {
             PreparedStatement stmt = dbConnect.prepareStatement(
                     "INSERT INTO Flight (airline_code, origin, destination, departure_time, arrival_time, total_seats, available_seats," +
@@ -62,12 +62,12 @@ public class FlightDAO implements DAO<Flight> {
             stmt.close();
         }
         catch (SQLException e) {
-            throw new RuntimeException("Error adding flight", e);
+            throw new IllegalArgumentException("Error adding flight", e);
         }
     }
 
     @Override
-    public void update(Flight flight) {
+    public void update(Flight flight) throws IllegalArgumentException {
         try {
             PreparedStatement stmt = dbConnect.prepareStatement(
                     "UPDATE Flight SET airline_code=?, origin=?, destination=?, departure_time=?, arrival_time=?, available_seats=?, " +
@@ -86,11 +86,11 @@ public class FlightDAO implements DAO<Flight> {
             stmt.close();
         }
         catch (SQLException e) {
-            throw new RuntimeException("Error updating flight " + flight.getFlightId(), e);
+            throw new IllegalArgumentException("Error updating flight " + flight.getFlightId(), e);
         }
     }
 
-    public Flight findById(int id) {
+    public Flight findById(int id) throws IllegalArgumentException {
         Flight ret = null;
 
         try {
@@ -106,12 +106,12 @@ public class FlightDAO implements DAO<Flight> {
             stmt.close();
         }
         catch (SQLException e) {
-            throw new RuntimeException("Error finding flight " + id, e);
+            throw new IllegalArgumentException("Error finding flight " + id, e);
         }
         return ret;
     }
 
-    public List<Flight> findAll() {
+    public List<Flight> findAll() throws IllegalArgumentException {
         List<Flight> flights = new ArrayList<>();
 
         try {
@@ -127,7 +127,7 @@ public class FlightDAO implements DAO<Flight> {
             stmt.close();
         }
         catch (SQLException e) {
-            throw new RuntimeException("Error finding flights", e);
+            throw new IllegalArgumentException("Error finding flights", e);
         }
         return flights;
     }
@@ -145,7 +145,7 @@ public class FlightDAO implements DAO<Flight> {
             "f.status LIKE ?"
     };
 
-    public List<Flight> search(String[] values) {
+    public List<Flight> search(String[] values) throws IllegalArgumentException {
         StringBuilder sql = new StringBuilder(SELECT_FLIGHT + " WHERE f.status <> 'REMOVED'");
         List<Object> params = new ArrayList<>();
 
@@ -166,12 +166,12 @@ public class FlightDAO implements DAO<Flight> {
             }
         }
         catch (SQLException e) {
-            throw new RuntimeException("Error searching flights", e);
+            throw new IllegalArgumentException("Error searching flights", e);
         }
         return flights;
     }
 
-    private static Object toParameter(int field, String value) {
+    private static Object toParameter(int field, String value) throws IllegalArgumentException {
         try {
             return switch (field) {
                 case 0, 4, 5 -> Integer.parseInt(value);
