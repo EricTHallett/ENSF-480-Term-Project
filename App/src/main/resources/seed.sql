@@ -56,6 +56,18 @@ CREATE TABLE Reservation (
     FOREIGN KEY (flight_id) REFERENCES Flight(id)
 );
 
+CREATE TABLE Payment (
+    id INTEGER PRIMARY KEY,
+    passenger_email TEXT NOT NULL,
+    flight_id INTEGER NOT NULL,
+    amount_cents INTEGER NOT NULL,
+    method TEXT NOT NULL,
+    status TEXT NOT NULL,
+    created_at TEXT NOT NULL,
+    FOREIGN KEY (passenger_email, flight_id) REFERENCES Reservation(passenger_email, flight_id)
+);
+
+
 INSERT INTO User (email, role, first_name, last_name, is_active, promotion_sent_on) VALUES
     ("john.doe@email.com", "CUSTOMER", "John", "Doe", 1, "2026-10-30"),
     ("jane.doe@email.com", "FLIGHT_AGENT", "Jane", "Doe", 1, "2026-11-26"),
@@ -76,4 +88,8 @@ INSERT INTO Flight (id, airline_code, aircraft_id, departure_time, arrival_time,
 
 INSERT INTO Reservation (passenger_email, flight_id, num_seats, price_cents, status, payment_strategy) VALUES
     ("john.doe@email.com", 1, 1, 10000, "RESERVED", "DEBIT")
+;
+
+INSERT INTO Payment (passenger_email, flight_id, amount_cents, method, status, created_at) VALUES
+    ("john.doe@email.com", 1, 10000, "DEBIT", "PAID", "2026-11-28T10:00:00")
 ;
