@@ -4,7 +4,7 @@ import java.util.function.Consumer;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Flights.FlightsModule;
 import ca.ucalgary.ensf480.flightreservation.ui.Modules.Reservations.ReservationsModule;
-import ca.ucalgary.ensf480.flightreservation.ui.Modules.Customers.CustomersModule;
+import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
 import ca.ucalgary.ensf480.flightreservation.ui.Dialogs.UserInfoDialog;
 
 public final class UserNavigation implements Navigation {
@@ -18,7 +18,7 @@ public final class UserNavigation implements Navigation {
 
     public Object[][] getButtons() {
         return new Object[][]{
-            {"Flights", (Runnable) () -> openModule.accept(new FlightsModule())},
+            {"Flights", (Runnable) () -> openModule.accept(new FlightsModule(UserRole.CUSTOMER))},
             {"Reservations", (Runnable) () -> openModule.accept(new ReservationsModule())},
             {"User Info", (Runnable) UserInfoDialog::showDialog},
             {"Logout", logout},
