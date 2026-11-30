@@ -1,6 +1,6 @@
-<mxfile host="app.diagrams.net" scale="1" border="0" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36">
+<mxfile host="Electron" scale="1" border="0" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/29.6.6 Chrome/144.0.7559.236 Electron/40.8.4 Safari/537.36">
   <diagram id="prtHgNgQTEPvFCAcTncT" name="Page-1">
-    <mxGraphModel dx="1542" dy="822" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
+    <mxGraphModel dx="837" dy="598" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="827" pageHeight="1169" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
@@ -35,13 +35,13 @@
         <mxCell id="ODOC3xQ111qRrf8_ovlu-59" parent="ODOC3xQ111qRrf8_ovlu-41" style="rhombus;whiteSpace=wrap;html=1;shapeInside=1;" value="" vertex="1">
           <mxGeometry height="40" width="40" x="30" y="180" as="geometry" />
         </mxCell>
-        <mxCell id="ODOC3xQ111qRrf8_ovlu-61" edge="1" parent="ODOC3xQ111qRrf8_ovlu-41" source="ODOC3xQ111qRrf8_ovlu-59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;entryX=-0.464;entryY=0.651;entryDx=0;entryDy=0;entryPerimeter=0;" target="RZmuZ-zVZSXRV1S_67dh-1">
-          <mxGeometry relative="1" x="-0.2423" as="geometry">
+        <mxCell id="ODOC3xQ111qRrf8_ovlu-61" edge="1" parent="ODOC3xQ111qRrf8_ovlu-41" source="ODOC3xQ111qRrf8_ovlu-59" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;entryX=-0.077;entryY=0.497;entryDx=0;entryDy=0;entryPerimeter=0;" target="RZmuZ-zVZSXRV1S_67dh-1">
+          <mxGeometry relative="1" x="-0.3323" as="geometry">
             <mxPoint x="150" y="200" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="ODOC3xQ111qRrf8_ovlu-84" connectable="0" parent="ODOC3xQ111qRrf8_ovlu-61" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;" value="[login]" vertex="1">
-          <mxGeometry relative="1" x="-0.5643" y="3" as="geometry">
+          <mxGeometry relative="1" x="-0.6161" y="3" as="geometry">
             <mxPoint x="7" y="3" as="offset" />
           </mxGeometry>
         </mxCell>
@@ -83,7 +83,7 @@
         <mxCell id="ODOC3xQ111qRrf8_ovlu-57" edge="1" parent="ODOC3xQ111qRrf8_ovlu-42" source="ODOC3xQ111qRrf8_ovlu-54" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ODOC3xQ111qRrf8_ovlu-48">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="ODOC3xQ111qRrf8_ovlu-58" connectable="0" parent="ODOC3xQ111qRrf8_ovlu-57" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;" value="[not found or role mismatch]" vertex="1">
+        <mxCell id="ODOC3xQ111qRrf8_ovlu-58" connectable="0" parent="ODOC3xQ111qRrf8_ovlu-57" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;" value="[not found, role mismatch or deactivated]" vertex="1">
           <mxGeometry relative="1" x="-0.0593" y="3" as="geometry">
             <mxPoint x="3" y="29" as="offset" />
           </mxGeometry>
@@ -181,18 +181,21 @@
         <mxCell id="ODOC3xQ111qRrf8_ovlu-101" edge="1" parent="ODOC3xQ111qRrf8_ovlu-42" source="ODOC3xQ111qRrf8_ovlu-71" style="edgeStyle=none;curved=1;rounded=0;curveGeometry=1;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ODOC3xQ111qRrf8_ovlu-77">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="ODOC3xQ111qRrf8_ovlu-89" edge="1" parent="ODOC3xQ111qRrf8_ovlu-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;" target="ODOC3xQ111qRrf8_ovlu-77">
-          <mxGeometry relative="1" x="0.0023" as="geometry">
+        <mxCell id="ODOC3xQ111qRrf8_ovlu-89" edge="1" parent="ODOC3xQ111qRrf8_ovlu-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=-0.035;entryY=0.89;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;entryPerimeter=0;" target="RZmuZ-zVZSXRV1S_67dh-1">
+          <mxGeometry relative="1" x="-0.6465" as="geometry">
             <Array as="points">
               <mxPoint x="86" y="379" />
-              <mxPoint x="86" y="710" />
+              <mxPoint x="86" y="510" />
+              <mxPoint x="-100" y="510" />
+              <mxPoint x="-100" y="210" />
+              <mxPoint x="-81.2" y="210" />
             </Array>
             <mxPoint x="74" y="379" as="sourcePoint" />
             <mxPoint x="158" y="702" as="targetPoint" />
           </mxGeometry>
         </mxCell>
         <mxCell id="ODOC3xQ111qRrf8_ovlu-91" connectable="0" parent="ODOC3xQ111qRrf8_ovlu-89" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;fontSize=12;defaultLabelBackgroundColor=page;" value="[Register Account use-case;&lt;div&gt;on success return to login]&lt;/div&gt;" vertex="1">
-          <mxGeometry relative="1" x="-0.627" y="-3" as="geometry">
+          <mxGeometry relative="1" x="-0.7603" y="-3" as="geometry">
             <mxPoint x="5" y="25" as="offset" />
           </mxGeometry>
         </mxCell>
@@ -212,6 +215,20 @@
           <mxGeometry relative="1" x="0.2299" as="geometry">
             <mxPoint x="260" y="630.5" as="sourcePoint" />
             <mxPoint x="260" y="643" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d-Q3QR1HFSxU81ZR9uK3-1" edge="1" parent="ODOC3xQ111qRrf8_ovlu-42" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=-0.035;entryY=0.89;entryDx=0;entryDy=0;fontSize=12;defaultLabelBackgroundColor=page;startSize=8;endSize=8;entryPerimeter=0;" target="RZmuZ-zVZSXRV1S_67dh-1">
+          <mxGeometry relative="1" x="-0.6521" as="geometry">
+            <Array as="points">
+              <mxPoint x="430" y="390" />
+              <mxPoint x="86" y="390" />
+              <mxPoint x="86" y="510" />
+              <mxPoint x="-100" y="510" />
+              <mxPoint x="-100" y="210" />
+              <mxPoint x="-81.2" y="210" />
+            </Array>
+            <mxPoint x="430" y="420" as="sourcePoint" />
+            <mxPoint x="279" y="270" as="targetPoint" />
           </mxGeometry>
         </mxCell>
       </root>

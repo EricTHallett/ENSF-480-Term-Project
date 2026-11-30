@@ -2,6 +2,15 @@ package ca.ucalgary.ensf480.flightreservation.domain;
 
 import java.time.LocalDate;
 
+/**
+ * This class represents the object User which includes customer, flight agent and admin
+ *
+ *
+ * @version 1.1
+ * @date 2026-11-20
+ * @since 1.0
+ */
+
 public class User {
     private final String email;
     private UserRole role;
@@ -10,6 +19,16 @@ public class User {
     private boolean isActive;
     private LocalDate promotionSentOn;
 
+    /**
+     * Constructor for the user object
+     *
+     * @param email
+     * @param role
+     * @param firstName
+     * @param lastName
+     * @param isActive
+     * @param promotionSentOn
+     */
     public User(String email, UserRole role, String firstName, String lastName, boolean isActive, LocalDate promotionSentOn) {
         this.email = email;
         this.role = role;
@@ -19,22 +38,47 @@ public class User {
         this.promotionSentOn = promotionSentOn;
     }
 
+    /**
+     * retrieve role of the user
+     *
+     * @return UserRole
+     */
 	public UserRole getRole() {
         return role;
     }
 
+    /**
+     * sets the role of the user
+     *
+     * @param role
+     */
     public void setRole(UserRole role) {
         this.role = role;
     }
 
+    /**
+     * retrieves the email
+     *
+     * @return String (email of the user)
+     */
     public String getEmail() {
         return email;
     }
 
+    /**
+     * retrieves first name of the user
+     *
+     * @return String (first name)
+     */
     public String getFirstName() {
         return firstName;
     }
 
+    /**
+     * sets the first name of the user
+     *
+     * @param firstName
+     */
     public void setFirstName(String firstName) {
         this.firstName = firstName;
     }
