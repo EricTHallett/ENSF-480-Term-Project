@@ -83,26 +83,56 @@ public class User {
         this.firstName = firstName;
     }
 
+    /**
+     * retrieves last name
+     *
+     * @return String (last name)
+     */
     public String getLastName() {
         return lastName;
     }
 
+    /**
+     * sets last name
+     *
+     * @param lastName
+     */
     public void setLastName(String lastName) {
         this.lastName = lastName;
     }
 
+    /**
+     * checks if the user is active
+     *
+     * @return boolean
+     */
     public boolean isActive() {
         return isActive;
     }
 
+    /**
+     * sets the user to isActive parameter
+     *
+     * @param isActive
+     */
     public void setActive(boolean isActive) {
         this.isActive = isActive;
     }
 
+    /**
+     * Sets the date of when the promotion is sent on
+     *
+     * @param promotionSentOn
+     */
 	public void setPromotionSentOn(LocalDate promotionSentOn) {
 		this.promotionSentOn = promotionSentOn;
 	}
 
+    /**
+     * retrieves when the promotion was sent
+     *
+     * @return LocalDate
+     */
     public LocalDate getPromotionSentOn() {
         return promotionSentOn;
     }
