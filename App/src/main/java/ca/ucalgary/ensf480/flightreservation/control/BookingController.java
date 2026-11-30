@@ -54,6 +54,10 @@ public class BookingController {
             }
 
             if (current.getFlight().hasDeparted()) throw new IllegalStateException("This flight has already departed");
+            
+            if (!current.getPassenger().isActive()) {
+                throw new IllegalStateException("This customer's account is deactivated");
+            }
 
             if (newFlightId == flightId) {
                 if (seats == current.getNumSeats()) throw new IllegalStateException("Nothing to change");

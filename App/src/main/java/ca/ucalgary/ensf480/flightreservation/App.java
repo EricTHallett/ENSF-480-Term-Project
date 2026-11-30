@@ -17,6 +17,11 @@ public final class App {
 
     public static void main(String[] args) throws SQLException, IOException {
         DatabaseInitializer.createIfMissing();
+        Thread.setDefaultUncaughtExceptionHandler((thread, e) -> {
+            e.printStackTrace();
+            JOptionPane.showMessageDialog(null, "Something went wrong: " + e.getMessage(),
+                    "Unexpected Error", JOptionPane.ERROR_MESSAGE);
+        });
         SwingUtilities.invokeLater(() -> {
             useSystemDefaults();
             try {
