@@ -351,7 +351,7 @@ public class Flight {
     }
 
     /**
-     * 
+     * Ensures that flights that have been removed or departed can NOT be modified
      *
      */
     private void requireEditable() {
