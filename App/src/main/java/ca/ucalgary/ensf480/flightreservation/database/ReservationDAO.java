@@ -15,17 +15,36 @@ import ca.ucalgary.ensf480.flightreservation.domain.ReservationStatus;
 import ca.ucalgary.ensf480.flightreservation.domain.User;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
 
+/**
+ * This class implements sql calls to the database.
+ *
+ *
+ * @version 1.3
+ * @date 2026-11-29
+ * @since 1.0
+ */
+
 public class ReservationDAO implements DAO<Reservation> {
     private Connection dbConnect;
     private UserDAO userDao;
     private FlightDAO flightDao;
 
+    /**
+     * Constructor that connects database to the ReservationDAO class
+     *
+     * @param dbConnect
+     */
     public ReservationDAO(Connection dbConnect) {
         this.dbConnect = dbConnect;
         this.userDao = new UserDAO(dbConnect);
         this.flightDao = new FlightDAO(dbConnect);
     }
 
+    /**
+     * adds a reservation to the database
+     *
+     * @param reservation
+     */
     @Override
     public void add(Reservation reservation) {
         flightDao.update(reservation.getFlight());
@@ -47,8 +66,13 @@ public class ReservationDAO implements DAO<Reservation> {
         catch (SQLException e) {
             throw new RuntimeException("Error adding reservation", e);
         }
-    } 
+    }
 
+    /**
+     * updates a reservation in the database
+     *
+     * @param reservation
+     */
     @Override
     public void update(Reservation reservation) {
         flightDao.update(reservation.getFlight());
@@ -73,6 +97,13 @@ public class ReservationDAO implements DAO<Reservation> {
         }
     }
 
+    /**
+     * creates a reservation object from the ResultSet
+     *
+     * @param result
+     * @return Reservation
+     * @throws SQLException
+     */
     @Override
     public Reservation createFromResultSet(ResultSet result) throws SQLException {
         User passenger = userDao.findByEmailAndRole(result.getString("passenger_email"), UserRole.CUSTOMER);
@@ -90,6 +121,13 @@ public class ReservationDAO implements DAO<Reservation> {
         return reservation;
     }
 
+    /**
+     * Find reservation using passenger and flight information
+     *
+     * @param passengerEmail
+     * @param flightId
+     * @return Reservation
+     */
     public Reservation findByPassengerAndFlight(String passengerEmail, int flightId) {
         Reservation ret = null;
 
@@ -116,6 +154,11 @@ public class ReservationDAO implements DAO<Reservation> {
 
     }
 
+    /**
+     * finds all reservations in the database
+     *
+     * @return List<Reservation>
+     */
     public List<Reservation> findAll() {
         List<Reservation> reservations = new ArrayList<>();
         try (PreparedStatement stmt = dbConnect.prepareStatement(
@@ -138,6 +181,13 @@ public class ReservationDAO implements DAO<Reservation> {
         "payment_strategy LIKE ?"
     };
 
+    /**
+     * search for reservations in the database with the same ownerEmail
+     *
+     * @param values
+     * @param ownerEmail
+     * @return List<Reservation>
+     */
     public List<Reservation> search(String[] values, String ownerEmail) {
         StringBuilder sql = new StringBuilder("SELECT * FROM Reservation WHERE 1 = 1");
         List<Object> params = new ArrayList<>();
@@ -167,6 +217,13 @@ public class ReservationDAO implements DAO<Reservation> {
         return reservations;
     }
 
+    /**
+     * converts information to database ready parameters
+     *
+     * @param field
+     * @param value
+     * @return Object
+     */
     private static Object toParameter(int field, String value) {
         try {
             return switch (field) {
@@ -179,6 +236,12 @@ public class ReservationDAO implements DAO<Reservation> {
         }
     }
 
+    /**
+     * Checks if there are any active bookings in database
+     *
+     * @param flightId
+     * @return boolean
+     */
     public boolean hasActiveBookings(int flightId) {
         try (PreparedStatement stmt = dbConnect.prepareStatement(
                 "SELECT 1 FROM Reservation WHERE flight_id = ? AND status = 'RESERVED' LIMIT 1")) {

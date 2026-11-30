@@ -11,13 +11,32 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
+/**
+ * This class implements sql calls to the database.
+ *
+ *
+ * @version 1.6
+ * @date 2026-11-29
+ * @since 1.0
+ */
+
 public class UserDAO implements DAO<User> {
     private Connection dbConnect;
 
+    /**
+     * constructor that connects database to the userDAO class
+     *
+     * @param dbConnect
+     */
     public UserDAO(Connection dbConnect) {
         this.dbConnect = dbConnect;
     }
 
+    /**
+     * adds user to the database
+     *
+     * @param user
+     */
     @Override
     public void add(User user) {
         try {
@@ -39,6 +58,11 @@ public class UserDAO implements DAO<User> {
         } 
     }
 
+    /**
+     * Updates a user in the database
+     *
+     * @param user
+     */
     @Override
     public void update(User user) {
         try {
@@ -60,6 +84,13 @@ public class UserDAO implements DAO<User> {
         }
     }
 
+    /**
+     * Create a user from the ResultSet returned by the database
+     *
+     * @param result
+     * @return User
+     * @throws SQLException
+     */
     @Override
     public User createFromResultSet(ResultSet result) throws SQLException {
         String email = result.getString("email");
@@ -73,6 +104,13 @@ public class UserDAO implements DAO<User> {
         return new User(email, role, firstName, lastName, isActive, promotionSentOn);
     }
 
+    /**
+     * Find user by their email and role
+     *
+     * @param email
+     * @param role
+     * @return User
+     */
     public User findByEmailAndRole(String email, UserRole role) {
         User ret = null;
 
@@ -98,6 +136,11 @@ public class UserDAO implements DAO<User> {
         return ret;
     }
 
+    /**
+     * finds all users in the database
+     *
+     * @return List<User>
+     */
     public List<User> findAll() {
         List<User> users = new ArrayList<>();
         try (PreparedStatement stmt = dbConnect.prepareStatement("SELECT * FROM User ORDER BY email");
@@ -110,6 +153,12 @@ public class UserDAO implements DAO<User> {
             return users;
     }
 
+    /**
+     * Find users by email
+     *
+     * @param email
+     * @return User
+     */
     public User findByEmail(String email) {
         try (PreparedStatement stmt = dbConnect.prepareStatement(
                 "SELECT * FROM User WHERE email = ? COLLATE NOCASE")) {
@@ -122,6 +171,12 @@ public class UserDAO implements DAO<User> {
         }
     }
 
+    /**
+     * Search for customers using filters
+     *
+     * @param filters
+     * @return List<User>
+     */
     public List<User> searchCustomers(String[] filters) {
         String sql = """
                 SELECT * FROM User

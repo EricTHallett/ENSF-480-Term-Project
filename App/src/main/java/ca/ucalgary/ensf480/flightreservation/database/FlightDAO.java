@@ -10,16 +10,37 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * This class implements sql calls to the database.
+ *
+ *
+ * @version 1.5
+ * @date 2026-11-29
+ * @since 1.0
+ */
+
 public class FlightDAO implements DAO<Flight> {
     private Connection dbConnect;
     private static final String SELECT_FLIGHT =
             "SELECT f.id, f.airline_code AS airline, f.origin, f.destination, f.departure_time, " +
             "f.arrival_time, f.price_cents, f.total_seats, f.available_seats, f.status FROM Flight f";
 
+    /**
+     * constructor that connect database to FlightDAO object
+     *
+     * @param dbConnect
+     */
     public FlightDAO(Connection dbConnect) {
             this.dbConnect = dbConnect;
     }
 
+    /**
+     * creates s flight from the result set
+     *
+     * @param result
+     * @return Flight
+     * @throws SQLException
+     */
     @Override
     public Flight createFromResultSet(ResultSet result) throws SQLException {
         int flightId = result.getInt("id");
@@ -38,6 +59,12 @@ public class FlightDAO implements DAO<Flight> {
         return flight;
     }
 
+    /**
+     * adds a flight to the database
+     *
+     * @param flight
+     * @throws IllegalArgumentException
+     */
     @Override
     public void add(Flight flight) throws IllegalArgumentException {
         try {
@@ -68,6 +95,12 @@ public class FlightDAO implements DAO<Flight> {
         }
     }
 
+    /**
+     * updates a flight in the database
+     *
+     * @param flight
+     * @throws IllegalArgumentException
+     */
     @Override
     public void update(Flight flight) throws IllegalArgumentException {
         try {
@@ -92,6 +125,13 @@ public class FlightDAO implements DAO<Flight> {
         }
     }
 
+    /**
+     * finds a flight using its id from the database
+     *
+     * @param id
+     * @return Flight
+     * @throws IllegalArgumentException
+     */
     public Flight findById(int id) throws IllegalArgumentException {
         Flight ret = null;
 
@@ -113,6 +153,12 @@ public class FlightDAO implements DAO<Flight> {
         return ret;
     }
 
+    /**
+     * finds all flights in the database
+     *
+     * @return List<Flight>
+     * @throws IllegalArgumentException
+     */
     public List<Flight> findAll() throws IllegalArgumentException {
         List<Flight> flights = new ArrayList<>();
 
@@ -143,6 +189,13 @@ public class FlightDAO implements DAO<Flight> {
             "f.available_seats >= ?"
     };
 
+    /**
+     * searches for a flights in the database
+     *
+     * @param values
+     * @return List<Flight>
+     * @throws IllegalArgumentException
+     */
     public List<Flight> search(String[] values) throws IllegalArgumentException {
         StringBuilder sql = new StringBuilder(SELECT_FLIGHT + " WHERE f.status <> 'REMOVED'");
         List<Object> params = new ArrayList<>();
@@ -169,6 +222,14 @@ public class FlightDAO implements DAO<Flight> {
         return flights;
     }
 
+    /**
+     * formats the information to be able to be sent properly in the database
+     *
+     * @param field
+     * @param value
+     * @return Object
+     * @throws IllegalArgumentException
+     */
     private static Object toParameter(int field, String value) throws IllegalArgumentException {
         try {
             return switch (field) {
