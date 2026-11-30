@@ -1516,14 +1516,17 @@
         <mxCell id="u1EXEh8WjU1gyDocHtj2-3" parent="u1EXEh8WjU1gyDocHtj2-1" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=wrap;fontSize=11;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" value="&lt;u&gt;+ main(args : String[])&lt;/u&gt;&lt;div&gt;&lt;u&gt;- useSystemDefaults()&lt;/u&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="47.5" width="312" y="62.5" as="geometry" />
         </mxCell>
-        <mxCell id="u1EXEh8WjU1gyDocHtj2-4" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" value="«boundary»&lt;br&gt;&lt;b&gt;&lt;u&gt;UiStyle&lt;/u&gt;&lt;/b&gt;" vertex="1">
-          <mxGeometry height="270" width="312" x="190" y="1900" as="geometry" />
+        <mxCell id="u1EXEh8WjU1gyDocHtj2-4" parent="1" style="swimlane;fontStyle=0;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=0;marginBottom=0;html=1;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;fontSize=11;fontColor=#000000;" value="«boundary»&lt;br&gt;&lt;b&gt;UiStyle&lt;/b&gt;" vertex="1">
+          <mxGeometry height="350" width="312" x="190" y="1900" as="geometry" />
         </mxCell>
         <mxCell id="u1EXEh8WjU1gyDocHtj2-5" parent="u1EXEh8WjU1gyDocHtj2-4" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=wrap;fontSize=11;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" value="&lt;u&gt;+ ACTION : Color {readOnly}&lt;/u&gt;&lt;div&gt;&lt;u&gt;+ ACTION_BACKGROUND : Color {readOnly}&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ HEADER : Color {readOnly}&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ NAVIGATION_BACKGROUND : Color {readOnly}&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ SEARCH_BACKGROUND : Color {readOnly}&lt;/u&gt;&lt;/div&gt;" vertex="1">
           <mxGeometry height="80" width="312" y="40" as="geometry" />
         </mxCell>
+        <mxCell id="lWLn0BOfvtp_45ZMQyDg-1" parent="u1EXEh8WjU1gyDocHtj2-4" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=wrap;fontSize=11;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" value="&lt;u&gt;+ ACTION : Color {readOnly}&lt;/u&gt;&lt;div&gt;&lt;u&gt;+ ACTION_BACKGROUND : Color {readOnly}&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ HEADER : Color {readOnly}&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ NAVIGATION_BACKGROUND : Color {readOnly}&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ SEARCH_BACKGROUND : Color {readOnly}&lt;/u&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="80" width="312" y="120" as="geometry" />
+        </mxCell>
         <mxCell id="u1EXEh8WjU1gyDocHtj2-6" parent="u1EXEh8WjU1gyDocHtj2-4" style="text;html=1;align=left;verticalAlign=top;spacingLeft=6;overflow=hidden;rotatable=0;whiteSpace=wrap;fontSize=11;fontColor=#000000;strokeColor=#000000;fillColor=#FFFFFF;" value="&lt;u&gt;+ actionButton(button : JButton)&lt;/u&gt;&lt;div&gt;&lt;u&gt;+ actionPanel(panel : JPanel)&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ dangerButton(button : JButton)&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ heading(label : JLabel)&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ navigationPanel(panel : JPanel)&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ primaryButton(button : JButton)&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ searchPanel(panel : JPanel)&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ secondaryButton(button : JButton)&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ table(table : JTable)&lt;/u&gt;&lt;/div&gt;&lt;div&gt;&lt;u&gt;+ tablePanel(panel : JPanel, title : String)&lt;/u&gt;&lt;/div&gt;" vertex="1">
-          <mxGeometry height="150" width="312" y="120" as="geometry" />
+          <mxGeometry height="150" width="312" y="200" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
