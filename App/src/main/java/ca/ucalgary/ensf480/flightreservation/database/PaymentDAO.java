@@ -14,16 +14,34 @@ import ca.ucalgary.ensf480.flightreservation.domain.Payment.PaymentStatus;
 import ca.ucalgary.ensf480.flightreservation.domain.PaymentMethod;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
 
+/**
+ * This class implements sql calls to the database.
+ *
+ *
+ * @version 1.1
+ * @date 2026-11-27
+ * @since 1.0
+ */
 
 public class PaymentDAO implements DAO<Payment> {
     private final Connection dbConnect;
     private final ReservationDAO reservations;
 
+    /**
+     * constructor that connect the database to the PaymentDAO class
+     *
+     * @param dbConnect
+     */
     public PaymentDAO(Connection dbConnect) {
         this.dbConnect = dbConnect;
         this.reservations = new ReservationDAO(dbConnect);
     }
 
+    /**
+     * adds a payment to the database
+     *
+     * @param payment
+     */
     @Override
     public void add(Payment payment) {
         try (PreparedStatement stmt = dbConnect.prepareStatement(
@@ -45,6 +63,11 @@ public class PaymentDAO implements DAO<Payment> {
         }
     }
 
+    /**
+     * updates a payment in the database
+     *
+     * @param payment
+     */
     @Override
     public void update(Payment payment) {
         try (PreparedStatement stmt = dbConnect.prepareStatement(
@@ -59,6 +82,13 @@ public class PaymentDAO implements DAO<Payment> {
         }
     }
 
+    /**
+     * creates a payment object from the ResultSet
+     *
+     * @param result
+     * @return Payment
+     * @throws SQLException
+     */
     @Override
     public Payment createFromResultSet(ResultSet result) throws SQLException {
         Reservation reservation = reservations.findByPassengerAndFlight(
@@ -70,6 +100,13 @@ public class PaymentDAO implements DAO<Payment> {
                 LocalDateTime.parse(result.getString("created_at")));
     }
 
+    /**
+     * finds booking in the database
+     *
+     * @param passengerEmail
+     * @param flightId
+     * @return List<Payment>
+     */
     public List<Payment> findByBooking(String passengerEmail, int flightId) {
         List<Payment> payments = new ArrayList<>();
         try (PreparedStatement stmt = dbConnect.prepareStatement(

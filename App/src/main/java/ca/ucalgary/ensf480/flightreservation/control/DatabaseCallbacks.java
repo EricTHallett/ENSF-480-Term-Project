@@ -20,7 +20,14 @@ import ca.ucalgary.ensf480.flightreservation.domain.PaymentMethod;
 import ca.ucalgary.ensf480.flightreservation.domain.Reservation;
 import ca.ucalgary.ensf480.flightreservation.domain.User;
 import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
-
+/**
+ * Ui's single entry point to the controllers and DAOs. This uses a Facade design pattern
+ *
+ *
+ * @version 1.3
+ * @date 2026-11-25
+ * @since 1.0
+ */
 // Design pattern: Facade. The UI's single entry point to the controllers and DAOs.
 
 public final class DatabaseCallbacks {
@@ -38,28 +45,59 @@ public final class DatabaseCallbacks {
     private static final FlightController FLIGHT_MANAGER = new FlightController(DB);
     private static final AircraftController FLEET_MANAGER = new AircraftController(DB);
 
+    /**
+     * Private constructor
+     *
+     */
     private DatabaseCallbacks() {}
 
     // Flights
 
+    /**
+     * Searches for a flight in the database
+     *
+     * @param args
+     * @return information about Flight
+     */
     public static Object[][] searchFlight(String[] args) {
         return toFlightRows(FLIGHTS.search(args));
     }
 
+    /**
+     * Adds a flight in the database
+     *
+     * @param args
+     */
     public static void addFlight(String[] args) {
         FLIGHT_MANAGER.add(args[0], args[1], args[2], parseTime(args[3]), parseTime(args[4]),
                 parsePrice(args[5]), parseNumber(args[6], "AircraftId"));
     }
 
+    /**
+     * updates a flight in the database
+     *
+     * @param args
+     */
     public static void updateFlight(String[] args) {
         FLIGHT_MANAGER.update(parseNumber(args[0], "Flight ID"), args[1], args[2], args[3],
                 parseTime(args[4]), parseTime(args[5]), parsePrice(args[6]));
     }
 
+    /**
+     * removes a flight from the database
+     *
+     * @param args
+     */
     public static void removeFlight(String[] args) {
         FLIGHT_MANAGER.remove(parseNumber(args[0], "Flight ID"));
     }
 
+    /**
+     * Parses the time from a String
+     *
+     * @param text
+     * @return LocalDateTime object parsed
+     */
     public static LocalDateTime parseTime(String text) {
         try {
             return LocalDateTime.parse(text.trim().replace(' ', 'T'));
@@ -68,6 +106,12 @@ public final class DatabaseCallbacks {
         }
     }
 
+    /**
+     * parses a price from a String
+     *
+     * @param text
+     * @return double
+     */
     private static double parsePrice(String text) {
         try {
             return Double.parseDouble(text.trim());
@@ -76,10 +120,21 @@ public final class DatabaseCallbacks {
         }
     }
 
+    /**
+     * finds all flights in the database to list them
+     *
+     * @return a list of flights
+     */
     public static Object[][] listFlights() {
         return toFlightRows(FLIGHTS.findAll());
     }
 
+    /**
+     * Helper function to digest information form the database to rows
+     *
+     * @param flights
+     * @return Object[][] to have all the flight rows
+     */
     private static Object[][] toFlightRows(List<Flight> flights) {
         DateTimeFormatter time = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
         
@@ -91,15 +146,33 @@ public final class DatabaseCallbacks {
                     .toArray(Object[][]::new);
     }
 
+    /**
+     * books a flight in the database
+     *
+     * @param args
+     */
+
     public static void bookFlight(String[] args) {
         int flightId = parseNumber(args[0], "Flight ID");
         BOOKINGS.book(args[1].trim().toLowerCase(), flightId, parseSeats(args[2]), PaymentMethod.valueOf(args[3]));
     }
 
+    /**
+     * modifies the reservation in the databse
+     *
+     * @param args
+     */
     public static void modifyReservation(String[] args) {
         BOOKINGS.modify(args[0], parseNumber(args[1], "Flight ID"),
                 parseNumber(args[2], "Flight ID"), parseSeats(args[3]));
     }
+
+    /**
+     * parses seat from a String
+     *
+     * @param text
+     * @return int (seat number)
+     */
 
     public static int parseSeats(String text) {
         int seats = parseNumber(text, "Seats");
@@ -107,6 +180,13 @@ public final class DatabaseCallbacks {
         return seats;
     }
 
+    /**
+     * parses a number from a String
+     *
+     * @param text
+     * @param name
+     * @return int
+     */
     public static int parseNumber(String text, String name) {
         try {
             return Integer.parseInt(text);
@@ -117,10 +197,22 @@ public final class DatabaseCallbacks {
 
     // Reservations
 
+    /**
+     * search for reservation in the database
+     *
+     * @param args
+     * @return Object[][] a row of information about a reservation
+     */
     public static Object[][] searchReservation(String[] args) {
         return toReservationRows(RESERVATIONS.search(args, ownerEmail()));
     }
 
+    /**
+     * view a reservation in the database
+     *
+     * @param args
+     * @return String (information about the reservation)
+     */
     public static String viewReservation(String[] args) {
         Reservation r = RESERVATIONS.findByPassengerAndFlight(args[0], Integer.parseInt(args[1]));
         if (r == null) throw new IllegalArgumentException("Reservation not found");
@@ -152,20 +244,41 @@ public final class DatabaseCallbacks {
             payments.isEmpty() ? "None" : payments);
     }
 
+    /**
+     * cancels a reservation in the database
+     *
+     * @param args
+     */
     public static void cancelReservation(String[] args) {
         BOOKINGS.cancel(args[0], Integer.parseInt(args[1]));
     }
 
+    /**
+     * lists all reservations of a user
+     *
+     * @return Object[][] (list of reservations)
+     */
     public static Object[][] listReservations() {
         String[] noFilters = {"", "", "", "", "", ""};
         return toReservationRows(RESERVATIONS.search(noFilters, ownerEmail()));
     }
 
+    /**
+     * finds email address of the user and returns it
+     *
+     * @return String (user email)
+     */
     private static String ownerEmail() {
         User user = currentUser();
         return user != null && user.getRole() == UserRole.CUSTOMER ? user.getEmail() : null;
     }
 
+    /**
+     * Converts information from the database into useable format
+     *
+     * @param reservations
+     * @return Object[][] (rows of reservation information)
+     */
     private static Object[][] toReservationRows(List<Reservation> reservations) {
         return reservations.stream()
                 .map(r -> new Object[]{r.getPassenger().getEmail(), r.getFlight().getId(), r.getNumSeats(),
@@ -175,18 +288,41 @@ public final class DatabaseCallbacks {
     }
 
     // Customers
+
+    /**
+     * Searches for customer in the database
+     *
+     * @param args
+     * @return Object[][] (array of rows of customer information)
+     */
     public static Object[][] searchCustomers(String[] args) {
         return toCustomerRows(USERS.searchCustomers(args));
     }
 
+    /**
+     * add a customer to the database
+     *
+     * @param args
+     */
     public static void addCustomer(String[] args) {
         CUSTOMERS.add(args[0], args[1], args[2]);
     }
 
+    /**
+     * updates a customer in the database
+     *
+     * @param args
+     */
     public static void updateCustomer(String[] args) {
         CUSTOMERS.update(args[0], args[1], args[2]);
     }
 
+    /**
+     * view customer in the database
+     *
+     * @param args
+     * @return String (customer details)
+     */
     public static String viewCustomer(String[] args) {
         User customer = CUSTOMERS.find(args[0]);
         StringBuilder details = new StringBuilder()
@@ -208,20 +344,42 @@ public final class DatabaseCallbacks {
         return details.toString();
     }
 
+    /**
+     * set customer status to inactive or false in the databse
+     *
+     * @param args
+     */
     public static void deactivateCustomer(String[] args) {
         CUSTOMERS.setActive(args[0], false);
     }
+
+    /**
+     * set customer status to active or true in the database
+     *
+     * @param args
+     */
 
     public static void reactivateCustomer(String[] args) {
         CUSTOMERS.setActive(args[0], true);
     }
 
+    /**
+     * retrieves a list of all customer in the database
+     *
+     * @return Object[][] (an array of rows of information about a customer)
+     */
     public static Object[][] listCustomers() {
         return toCustomerRows(USERS.findAll().stream()
                 .filter(u -> u.getRole() == UserRole.CUSTOMER)
                 .toList());
     }
 
+    /**
+     * Helper function to convert information from the database to useable information
+     *
+     * @param customers
+     * @return Object[][] (array of rows of useable information)
+     */
     private static Object[][] toCustomerRows(List<User> customers) {
         return customers.stream()
                 .map(u -> new Object[]{u.getEmail(), u.getRole().name(), u.getFirstName(), u.getLastName(),
@@ -231,16 +389,33 @@ public final class DatabaseCallbacks {
 
     // Aircraft
 
+    /**
+     * searches for a specific aircraft
+     *
+     * @param args
+     * @return Object[][] (array of row of information about a specific aircraft)
+     */
     public static Object[][] searchAircraft(String[] args) {
         return AIRCRAFT.findByArgs(args).stream()
                 .map(f -> new Object[] { f.getId(), f.getModel(), f.getSeats(), f.isActive() })
                 .toArray(Object[][]::new);
     }
 
+    /**
+     * add an aircraft to the database
+     *
+     * @param args
+     */
     public static void addAircraft(String[] args) {
         FLEET_MANAGER.add(args[0], parseNumber(args[1], "Seats"));
     }
 
+    /**
+     * view an aircraft in the databse
+     *
+     * @param args
+     * @return String (information about the aircraft)
+     */
     public static String viewAircraft(String[] args) {
         Aircraft aircraft = FLEET_MANAGER.find(parseNumber(args[0], "Aircraft ID"));
 
@@ -251,18 +426,38 @@ public final class DatabaseCallbacks {
                 "Status: " + (aircraft.isActive() ? "Active" : "Inactive"));
     }
 
+    /**
+     * updates an aircraft in the databse
+     *
+     * @param args
+     */
     public static void updateAircraft(String[] args) {
         FLEET_MANAGER.update(parseNumber(args[0], "Aircraft ID"), parseNumber(args[1], "Seats"));
     }
 
+    /**
+     * deactivates an aircraft in the database
+     *
+     * @param args
+     */
     public static void deactivateAircraft(String[] args) {
         FLEET_MANAGER.setActive(parseNumber(args[0], "Aircraft ID"), false);
     }
 
+    /**
+     * activates an aircraft in the database
+     *
+     * @param args
+     */
     public static void reactivateAircraft(String[] args) {
         FLEET_MANAGER.setActive(parseNumber(args[0], "Aircraft ID"), true);
     }
 
+    /**
+     * find all aircrafts in the database
+     *
+     * @return
+     */
     public static Object[][] listAircraft() {
         return AIRCRAFT.findAll().stream()
                 .map(a -> new Object[]{a.getId(), a.getModel(), a.getSeats(), a.isActive()})
@@ -271,18 +466,38 @@ public final class DatabaseCallbacks {
 
     // Bottom navigation operations
 
+    /**
+     * it sends the email and role to LoginController to sign in
+     *
+     * @param email
+     * @param role
+     */
     public static void signIn(String email, UserRole role) {
         LOGIN.signIn(email, role);
     }
 
+    /**
+     * it tells LoginController to sign out
+     *
+     */
     public static void signOut() {
         LOGIN.signOut();
     }
 
+    /**
+     * claims the monthly promotion for a current user
+     *
+     * @return String
+     */
     public static String monthlyPromotion() {
         return PROMOTIONS.claimMonthlyPromotion(currentUser());
     }
 
+    /**
+     * retrieves the current user from the LoginController
+     *
+     * @return User
+     */
     public static User currentUser() {
         return LOGIN.getCurrentUser();
     }
