@@ -21,10 +21,7 @@ public final class AircraftModule implements Module {
         return new String[]{"Aircraft Id","Aircraft Model","Seats","Is Active"};
     }
 
-
     public Object[][] getActionButtonArray() { return actionButtons; }
-
-
 
     //Module Interface
     public void addAircraft(String[] args) {
