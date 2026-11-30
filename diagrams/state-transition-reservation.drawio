@@ -1,0 +1,100 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="Mq21izVRdkluYE5MTeCg">
+    <mxGraphModel dx="1071" dy="571" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-10" edge="1" parent="1" source="8IvCY9cCe5izCQcCN5Ls-16" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitPerimeter=0;" target="8IvCY9cCe5izCQcCN5Ls-12" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="300" y="220" as="sourcePoint" />
+            <mxPoint x="300" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-17" connectable="0" parent="8IvCY9cCe5izCQcCN5Ls-10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Flight is booked / charge customer" vertex="1">
+          <mxGeometry relative="1" x="-0.3048" as="geometry">
+            <mxPoint y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-11" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="40" width="110" x="245" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-12" parent="8IvCY9cCe5izCQcCN5Ls-11" style="html=1;align=center;verticalAlign=top;rounded=1;absoluteArcSize=1;arcSize=10;dashed=0;whiteSpace=wrap;roundedPerimeter=1;" value="Reserved" vertex="1">
+          <mxGeometry height="30" width="110" as="geometry" />
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-16" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_2;whiteSpace=wrap;perimeter=ellipsePerimeter;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="290" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-21" edge="1" parent="1" source="8IvCY9cCe5izCQcCN5Ls-12" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;curveGeometry=1;curved=1;" target="8IvCY9cCe5izCQcCN5Ls-24" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.039" as="geometry">
+            <Array as="points">
+              <mxPoint x="355" y="270" />
+              <mxPoint x="540" y="270" />
+            </Array>
+            <mxPoint x="450" y="290" as="sourcePoint" />
+            <mxPoint x="480" y="335" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-22" connectable="0" parent="8IvCY9cCe5izCQcCN5Ls-21" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Cancel flight&lt;div&gt;[current time is before departure time]&lt;br&gt;&lt;div&gt;/ refund&lt;/div&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0016" y="-1" as="geometry">
+            <mxPoint x="78" y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-23" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="40" width="110" x="520" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-24" parent="8IvCY9cCe5izCQcCN5Ls-23" style="html=1;align=center;verticalAlign=top;rounded=1;absoluteArcSize=1;arcSize=10;dashed=0;whiteSpace=wrap;roundedPerimeter=1;" value="Cancelled" vertex="1">
+          <mxGeometry height="30" width="110" as="geometry" />
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-27" edge="1" parent="1" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.573;entryY=-0.028;entryDx=0;entryDy=0;" target="8IvCY9cCe5izCQcCN5Ls-29" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="310" y="350" as="sourcePoint" />
+            <mxPoint x="300" y="450" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-30" connectable="0" parent="8IvCY9cCe5izCQcCN5Ls-27" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Flight is flown&lt;div&gt;[current time is after departure time]&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1811" y="-3" as="geometry">
+            <mxPoint x="15" y="8" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-28" connectable="0" parent="1" style="group" value="" vertex="1">
+          <mxGeometry height="40" width="110" x="280" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-29" parent="8IvCY9cCe5izCQcCN5Ls-28" style="html=1;align=center;verticalAlign=top;rounded=1;absoluteArcSize=1;arcSize=10;dashed=0;whiteSpace=wrap;roundedPerimeter=1;" value="Fulfilled" vertex="1">
+          <mxGeometry height="30" width="110" as="geometry" />
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-19" edge="1" parent="1" source="8IvCY9cCe5izCQcCN5Ls-12" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;curveGeometry=1;curved=1;entryX=0;entryY=0.136;entryDx=0;entryDy=0;exitX=0.195;exitY=0.991;exitDx=0;exitDy=0;innerLoopWaypoints=1;" target="8IvCY9cCe5izCQcCN5Ls-12" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.1152" as="geometry">
+            <Array as="points">
+              <mxPoint x="270" y="350" />
+              <mxPoint x="270" y="390" />
+              <mxPoint x="110" y="390" />
+              <mxPoint x="110" y="324.1" />
+            </Array>
+            <mxPoint x="280" y="350" as="sourcePoint" />
+            <mxPoint x="600" y="310" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-20" connectable="0" parent="8IvCY9cCe5izCQcCN5Ls-19" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Update number of seats&lt;div&gt;[new count &amp;gt; 0 and available]&lt;/div&gt;&lt;div&gt;/ charge or refund difference&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.2087" as="geometry">
+            <mxPoint x="-22" y="11" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-31" parent="1" style="ellipse;html=1;shape=endState;fillColor=strokeColor;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="550" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-32" edge="1" parent="1" source="8IvCY9cCe5izCQcCN5Ls-24" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitX=0.436;exitY=0.949;exitDx=0;exitDy=0;" target="8IvCY9cCe5izCQcCN5Ls-31" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="560" y="350" as="sourcePoint" />
+            <mxPoint x="520" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="8IvCY9cCe5izCQcCN5Ls-33" edge="1" parent="1" source="8IvCY9cCe5izCQcCN5Ls-29" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="8IvCY9cCe5izCQcCN5Ls-31" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="470" y="430" as="sourcePoint" />
+            <mxPoint x="520" y="380" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

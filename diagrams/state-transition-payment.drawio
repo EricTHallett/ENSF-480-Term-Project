@@ -1,0 +1,112 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="Page-1" id="XDoKj6iZq0RB-hgL6NvQ">
+    <mxGraphModel dx="1071" dy="571" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="SfMUObChVotxsSI4C68J-1" edge="1" parent="1" source="SfMUObChVotxsSI4C68J-3" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;exitPerimeter=0;" target="SfMUObChVotxsSI4C68J-28" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="405" y="290" as="sourcePoint" />
+            <mxPoint x="405" y="410" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-30" connectable="0" parent="SfMUObChVotxsSI4C68J-1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Customer books flight" vertex="1">
+          <mxGeometry relative="1" x="-0.2611" y="-2" as="geometry">
+            <mxPoint x="2" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-3" parent="1" style="strokeWidth=2;html=1;shape=mxgraph.flowchart.start_2;whiteSpace=wrap;perimeter=ellipsePerimeter;fillColor=#000000;" value="" vertex="1">
+          <mxGeometry height="20" width="20" x="395" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-28" parent="1" style="html=1;align=center;verticalAlign=top;rounded=1;absoluteArcSize=1;arcSize=10;dashed=0;whiteSpace=wrap;roundedPerimeter=1;" value="Select Payment Method" vertex="1">
+          <mxGeometry height="40" width="110" x="350" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-31" parent="1" style="html=1;align=center;verticalAlign=top;rounded=1;absoluteArcSize=1;arcSize=10;dashed=0;whiteSpace=wrap;roundedPerimeter=1;" value="Paid" vertex="1">
+          <mxGeometry height="40" width="110" x="350" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-32" edge="1" parent="1" source="SfMUObChVotxsSI4C68J-28" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" target="SfMUObChVotxsSI4C68J-31" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="350" y="440" as="sourcePoint" />
+            <mxPoint x="350" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-34" connectable="0" parent="SfMUObChVotxsSI4C68J-32" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Submit payment&lt;div&gt;/ booking confirmed&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.1877" y="1" as="geometry">
+            <mxPoint x="-1" y="-2" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-36" edge="1" parent="1" source="SfMUObChVotxsSI4C68J-31" style="curved=1;curveGeometry=1;endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0.127;entryY=0.027;entryDx=0;entryDy=0;exitX=0.168;exitY=0.972;exitDx=0;exitDy=0;edgeStyle=orthogonalEdgeStyle;innerLoopWaypoints=1;" target="SfMUObChVotxsSI4C68J-31" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.1827" as="geometry">
+            <Array as="points">
+              <mxPoint x="366.3" y="560" />
+              <mxPoint x="260" y="560" />
+              <mxPoint x="260" y="480" />
+              <mxPoint x="361.6" y="480" />
+            </Array>
+            <mxPoint x="330" y="590" as="sourcePoint" />
+            <mxPoint x="380" y="540" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-37" connectable="0" parent="SfMUObChVotxsSI4C68J-36" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Reservation updated&lt;div&gt;/ update price&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="0.0249" y="3" as="geometry">
+            <mxPoint x="3" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-38" edge="1" parent="1" source="SfMUObChVotxsSI4C68J-31" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;edgeStyle=orthogonalEdgeStyle;curveGeometry=1;curved=1;" target="SfMUObChVotxsSI4C68J-41" value="">
+          <mxGeometry height="50" relative="1" width="50" x="-0.0019" as="geometry">
+            <Array as="points">
+              <mxPoint x="460" y="460" />
+              <mxPoint x="650" y="460" />
+              <mxPoint x="650" y="520" />
+            </Array>
+            <mxPoint x="420" y="440" as="sourcePoint" />
+            <mxPoint x="620" y="520" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-39" connectable="0" parent="SfMUObChVotxsSI4C68J-38" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Reservation canceled&lt;div&gt;[current time before departure time]&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.3529" y="-2" as="geometry">
+            <mxPoint x="62" y="-5" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-41" parent="1" style="html=1;align=center;verticalAlign=top;rounded=1;absoluteArcSize=1;arcSize=10;dashed=0;whiteSpace=wrap;roundedPerimeter=1;" value="Refunded" vertex="1">
+          <mxGeometry height="40" width="110" x="670" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-42" parent="1" style="ellipse;html=1;shape=endState;fillColor=strokeColor;" value="" vertex="1">
+          <mxGeometry height="30" width="30" x="500" y="650" as="geometry" />
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-43" edge="1" parent="1" source="SfMUObChVotxsSI4C68J-41" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0.082;exitY=1.083;exitDx=0;exitDy=0;entryX=1;entryY=0;entryDx=0;entryDy=0;" target="SfMUObChVotxsSI4C68J-42" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="650" y="440" as="sourcePoint" />
+            <mxPoint x="700" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-44" edge="1" parent="1" source="SfMUObChVotxsSI4C68J-31" style="endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0;entryDx=0;entryDy=0;exitX=0.623;exitY=1.025;exitDx=0;exitDy=0;" target="SfMUObChVotxsSI4C68J-42" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="650" y="440" as="sourcePoint" />
+            <mxPoint x="490" y="650" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-45" connectable="0" parent="SfMUObChVotxsSI4C68J-44" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Flights departs&lt;div&gt;[current time after departure time]&lt;/div&gt;" vertex="1">
+          <mxGeometry relative="1" x="-0.2311" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-46" edge="1" parent="1" source="SfMUObChVotxsSI4C68J-28" style="curved=1;curveGeometry=1;endArrow=classic;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;edgeStyle=orthogonalEdgeStyle;innerLoopWaypoints=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="SfMUObChVotxsSI4C68J-42" value="">
+          <mxGeometry height="50" relative="1" width="50" x="0.0673" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="400" />
+              <mxPoint x="160" y="665" />
+            </Array>
+            <mxPoint x="470" y="520" as="sourcePoint" />
+            <mxPoint x="520" y="470" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="SfMUObChVotxsSI4C68J-47" connectable="0" parent="SfMUObChVotxsSI4C68J-46" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];inheritText=1;defaultLabelBackgroundColor=page;labelPadding=0 4;" value="Cancel booking" vertex="1">
+          <mxGeometry relative="1" x="-0.1883" y="1" as="geometry">
+            <mxPoint y="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
