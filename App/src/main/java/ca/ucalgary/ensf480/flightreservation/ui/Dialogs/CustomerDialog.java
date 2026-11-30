@@ -2,13 +2,27 @@ package ca.ucalgary.ensf480.flightreservation.ui.Dialogs;
 
 import java.awt.GridLayout;
 import java.util.function.Consumer;
-import javax.swing.*;
+
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JTextField;
 
 public final class CustomerDialog {
-    public static void showDialog(Consumer<String[]> callback) {
-        JTextField email = new JTextField(20);
-        JTextField firstName = new JTextField(20);
-        JTextField lastName = new JTextField(20);
+    public static void showAddDialog(Consumer<String[]> callback) {
+        show("Add Customer", "", "", "", true, callback);
+    }
+
+    public static void showUpdateDialog(String email, String firstName, String lastName, Consumer<String[]> callback) {
+        show("Update Customer", email, firstName, lastName, false, callback);
+    }
+
+    private static void show(String title, String currentEmail, String currentFirstName, String currentLastName,
+                             boolean emailEditable, Consumer<String[]> callback) {
+        JTextField email = new JTextField(currentEmail, 20);
+        email.setEditable(emailEditable);
+        JTextField firstName = new JTextField(currentFirstName, 20);
+        JTextField lastName = new JTextField(currentLastName, 20);
 
         JPanel panel = new JPanel(new GridLayout(0, 2, 8, 8));
         panel.add(new JLabel("Email"));
@@ -19,18 +33,17 @@ public final class CustomerDialog {
         panel.add(lastName);
 
         while (true) {
-            int result = JOptionPane.showConfirmDialog(null, panel, "Add Customer",
+            int result = JOptionPane.showConfirmDialog(null, panel, title,
                     JOptionPane.OK_CANCEL_OPTION, JOptionPane.PLAIN_MESSAGE);
             if (result != JOptionPane.OK_OPTION) return;
 
-            String[] values = new String[]{email.getText().trim(), firstName.getText().trim(), lastName.getText().trim()};
+            String[] values = {email.getText().trim(), firstName.getText().trim(), lastName.getText().trim()};
 
             try {
                 callback.accept(values);
                 return;
-            } catch (IllegalArgumentException e) {
-                JOptionPane.showMessageDialog(panel, e.getMessage(),
-                        "Invalid Input", JOptionPane.ERROR_MESSAGE);
+            } catch (IllegalArgumentException | IllegalStateException e) {
+                JOptionPane.showMessageDialog(panel, e.getMessage(), "Invalid Input", JOptionPane.ERROR_MESSAGE);
             }
         }
     }

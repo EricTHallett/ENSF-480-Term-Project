@@ -1,15 +1,38 @@
 package ca.ucalgary.ensf480.flightreservation.ui;
 
-import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
-import ca.ucalgary.ensf480.flightreservation.ui.Modules.Flights.FlightsModule;
-import ca.ucalgary.ensf480.flightreservation.ui.Navigation.*;
-
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
-import java.awt.Dimension;
+import java.util.Arrays;
 import java.util.function.Consumer;
-import javax.swing.*;
+
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
+import javax.swing.JTextField;
+import javax.swing.ListSelectionModel;
+import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableModel;
+
+import ca.ucalgary.ensf480.flightreservation.control.DatabaseCallbacks;
+import ca.ucalgary.ensf480.flightreservation.domain.UserRole;
+import ca.ucalgary.ensf480.flightreservation.ui.Dialogs.LoginDialog;
+import ca.ucalgary.ensf480.flightreservation.ui.Modules.Flights.FlightsModule;
+import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
+import ca.ucalgary.ensf480.flightreservation.ui.Navigation.AdminNavigation;
+import ca.ucalgary.ensf480.flightreservation.ui.Navigation.FlightAgentNavigation;
+import ca.ucalgary.ensf480.flightreservation.ui.Navigation.Navigation;
+import ca.ucalgary.ensf480.flightreservation.ui.Navigation.UserNavigation;
+import ca.ucalgary.ensf480.flightreservation.ui.Styling.UiStyle;
+
+// Context for the Module and Navigation strategies
 
 public final class MainFrame extends JFrame {
     private final Navigation navigation;
@@ -20,19 +43,29 @@ public final class MainFrame extends JFrame {
         setSize(1100, 700);
         setLocationRelativeTo(null);
 
-        String[] roles = {"User", "Flight Agent", "Admin", "Super User"};
-        String role = (String) JOptionPane.showInputDialog(this, "Select role", "Role",
-                JOptionPane.QUESTION_MESSAGE, null, roles, roles[0]);
-        if (role == null) role = "User";
+        String role = LoginDialog.showDialog();
+        if (role == null) System.exit(0);
 
-        navigation = switch (role) {
-            case "Flight Agent" -> new FlightAgentNavigation(this::showModule, this::logout);
-            case "Admin" -> new AdminNavigation(this::showModule, this::logout);
-            case "Super User" -> new SuperUserNavigation(this::showModule, this::logout);
-            default -> new UserNavigation(this::showModule, this::logout);
+        UserRole userRole;
+
+        switch (role) {
+            case LoginDialog.FLIGHT_AGENT:
+                navigation = new FlightAgentNavigation(this::showModule, this::logout);
+                userRole = UserRole.FLIGHT_AGENT;
+                break;
+
+            case LoginDialog.ADMIN:
+                navigation = new AdminNavigation(this::showModule, this::logout);
+                userRole = UserRole.SYSTEM_ADMINISTRATOR;
+                break;
+
+            default:
+                navigation = new UserNavigation(this::showModule, this::logout);
+                userRole = UserRole.CUSTOMER;
+                break;
         };
 
-        showModule(new FlightsModule());
+        showModule(new FlightsModule(userRole));
     }
 
     private void showModule(Module module) {
@@ -42,28 +75,30 @@ public final class MainFrame extends JFrame {
     }
 
     private void buildFrame(Module module, Navigation navigation) {
+        //module = new CustomersModule();
         JPanel page = new JPanel(new BorderLayout(12, 12));
         page.setBackground(Color.WHITE);
         page.setBorder(BorderFactory.createEmptyBorder(12, 12, 12, 12));
-        JTable table = new JTable(module.getTableData(), module.getTableColumns());
+        //JTable table = new JTable(new Object[0][0], module.getTableColumns());
+        JTable table = new JTable(readOnlyModel(module.getTableData(), module.getTableColumns()));
         UiStyle.table(table);
         table.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
 
-        page.add(createSearchBar(module), BorderLayout.NORTH);
+        page.add(createSearchBar(module,table), BorderLayout.NORTH);
         page.add(createActionBar(module, table), BorderLayout.WEST);
         page.add(createTableArea(module, table), BorderLayout.CENTER);
         page.add(createBottomBar(navigation), BorderLayout.SOUTH);
         setContentPane(page);
     }
 
-    private JPanel createSearchBar(Module module) {
+    private JPanel createSearchBar(Module module, JTable table) {
         JPanel bar = new JPanel(new BorderLayout(0, 8));
         UiStyle.searchPanel(bar);
         JLabel heading = new JLabel("SEARCH " + module.getClass().getSimpleName().replace("Module", "").toUpperCase());
         UiStyle.heading(heading);
         bar.add(heading, BorderLayout.NORTH);
 
-        JPanel fieldsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel fieldsPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 6, 0));
         fieldsPanel.setOpaque(false);
         String[] labels = module.getSearchFields();
         JTextField[] fields = new JTextField[labels.length];
@@ -72,7 +107,7 @@ public final class MainFrame extends JFrame {
             JPanel fieldPanel = new JPanel(new BorderLayout(0, 2));
             fieldPanel.setOpaque(false);
             fieldPanel.add(new JLabel(labels[i]), BorderLayout.NORTH);
-            fields[i] = new JTextField(12);
+            fields[i] = new JTextField(8);
             fieldPanel.add(fields[i], BorderLayout.CENTER);
             fieldsPanel.add(fieldPanel);
         }
@@ -80,18 +115,26 @@ public final class MainFrame extends JFrame {
         JButton search = new JButton("Search");
         UiStyle.primaryButton(search);
         search.addActionListener(e -> {
-            String[] values = new String[fields.length];
-            for (int i = 0; i < fields.length; i++) values[i] = fields[i].getText();
-            module.getSearchCallback().accept(values);
+            String[] values = Arrays.stream(fields)
+                    .map(JTextField::getText)
+                    .toArray(String[]::new);
+            try {
+                table.setModel(readOnlyModel(
+                        module.searchDatabase(values),
+                        module.getTableColumns()
+                ));
+            } catch (IllegalArgumentException ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Invalid input", JOptionPane.ERROR_MESSAGE);
+            }
         });
+
         fieldsPanel.add(search);
 
         JButton clear = new JButton("Clear");
         UiStyle.secondaryButton(clear);
-        clear.addActionListener(e -> {
-            for (JTextField field : fields) field.setText("");
-        });
+        clear.addActionListener(e -> showModule(module));
         fieldsPanel.add(clear);
+        
         bar.add(fieldsPanel, BorderLayout.CENTER);
         return bar;
     }
@@ -132,7 +175,12 @@ public final class MainFrame extends JFrame {
                 } else {
                     values = new String[0];
                 }
-                callback.accept(values);
+                try {
+                    callback.accept(values);
+                    if (!label.startsWith("View")) showModule(module);
+                } catch (IllegalArgumentException | IllegalStateException ex) {
+                    JOptionPane.showMessageDialog(this, ex.getMessage(), "Action Failed", JOptionPane.ERROR_MESSAGE);
+                }
             });
 
             bar.add(button);
@@ -184,8 +232,17 @@ public final class MainFrame extends JFrame {
 
         return bar;
     }
+
     public void logout() {
         dispose();
+        DatabaseCallbacks.signOut();
         new MainFrame().setVisible(true);
+    }
+
+    private static DefaultTableModel readOnlyModel(Object[][] rows, String[] columns) {
+        return new DefaultTableModel(rows, columns) {
+            @Override
+            public boolean isCellEditable(int row, int column) { return false; }
+        };
     }
 }
