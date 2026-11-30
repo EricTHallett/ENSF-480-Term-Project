@@ -10,11 +10,11 @@ import ca.ucalgary.ensf480.flightreservation.control.DatabaseCallbacks;
 
 public final class AircraftModule implements Module {
     private final Object[][] actionButtons = {
-        {"Add Aircraft", (Consumer<String[]>) this::addAircraft, false},
         {"View Aircraft", (Consumer<String[]>) this::viewAircraft},
         {"Update Aircraft", (Consumer<String[]>) this::updateAircraft},
         {"Deactivate Aircraft", (Consumer<String[]>) this::deactivateAircraft},
         {"Reactivate Aircraft", (Consumer<String[]>) this::reactivateAircraft},
+        {"Add Aircraft", (Consumer<String[]>) this::addAircraft, false},
     };
 
     public String[] getSearchFields() {

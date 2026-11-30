@@ -12,8 +12,8 @@ public final class ReservationsModule implements Module {
 
     private final Object[][] actionButtons = {
         {"View Reservation", (Consumer<String[]>) this::viewReservation},
-        {"Cancel Reservation", (Consumer<String[]>) this::cancelReservation},
-        {"Modify Reservation", (Consumer<String[]>) this::modifyReservation}
+        {"Modify Reservation", (Consumer<String[]>) this::modifyReservation},
+        {"Cancel Reservation", (Consumer<String[]>) this::cancelReservation}
     };
 
     public String[] getSearchFields() {
