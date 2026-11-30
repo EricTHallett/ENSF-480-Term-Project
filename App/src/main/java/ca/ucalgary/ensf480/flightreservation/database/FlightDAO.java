@@ -33,7 +33,9 @@ public class FlightDAO implements DAO<Flight> {
         int availableSeats = result.getInt("available_seats");
         Flight.FlightStatus status = Flight.FlightStatus.valueOf(result.getString("status"));
 
-        return new Flight(flightId, airline, origin, destination, departure, arrival, price, totalSeats, availableSeats, status);
+        Flight flight = new Flight(flightId, airline, origin, destination, departure, arrival, price, totalSeats, availableSeats, status);
+        flight.markDeparted();
+        return flight;
     }
 
     @Override
