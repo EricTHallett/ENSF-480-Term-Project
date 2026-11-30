@@ -38,7 +38,7 @@ public final class FlightsModule implements Module {
     }
 
     public String[] getSearchFields() {
-        return new String[]{"Flight Id","Airline","Departure Time","Arrival Time","Total Seats","Available Seats","Price","Origin","Destination","Status"};
+        return new String[]{"Origin", "Destination", "Date (YYYY-MM-DD)", "Airline", "Max Price", "Min Seats"};
     }
 
 

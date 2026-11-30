@@ -34,6 +34,12 @@ public class FlightController {
             LocalDateTime departure, LocalDateTime arrival, double price) {
         Flight flight = find(flightId);
         requireFuture(departure);
+        
+        boolean routeChanged = !flight.getOrigin().equalsIgnoreCase(origin)
+                || !flight.getDestination().equalsIgnoreCase(destination);
+        if (routeChanged && reservations.hasActiveBookings(flightId)) {
+            throw new IllegalStateException("The route can't change while this flight has active bookings");
+        }
 
         flight.updateDetails(airline, origin, destination, departure, arrival, price);
         flights.update(flight);

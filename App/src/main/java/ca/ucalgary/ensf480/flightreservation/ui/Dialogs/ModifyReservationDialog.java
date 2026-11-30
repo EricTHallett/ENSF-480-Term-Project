@@ -8,6 +8,8 @@ import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTextField;
 
+import ca.ucalgary.ensf480.flightreservation.control.DatabaseCallbacks;
+
 public final class ModifyReservationDialog {
     public static void showDialog(String email, String flightId, String seats, Consumer<String[]> callback) {
         JTextField newFlightId = new JTextField(flightId, 20);
@@ -28,7 +30,9 @@ public final class ModifyReservationDialog {
 
             try {
                 callback.accept(values);
-                JOptionPane.showMessageDialog(null, "Booking updated\nFlight: " + values[2] + "\nSeats: " + values[3]);
+                String details = DatabaseCallbacks.viewReservation(new String[]{email, values[2]});
+                JOptionPane.showMessageDialog(null, "Booking updated\n\n" + details,
+                        "Booking Confirmation", JOptionPane.INFORMATION_MESSAGE);
                 return;
             } catch (IllegalArgumentException | IllegalStateException e) {
                 JOptionPane.showMessageDialog(panel, e.getMessage(),

@@ -133,16 +133,12 @@ public class FlightDAO implements DAO<Flight> {
     }
 
     private static final String[] SEARCH_FILTERS = {
-            "f.id = ?",
-            "f.airline_code LIKE ?",
-            "f.departure_time LIKE ?",
-            "f.arrival_time LIKE ?",
-            "f.total_seats = ?",
-            "f.available_seats >= ?",
-            "f.price_cents <= ?",
             "f.origin LIKE ?",
             "f.destination LIKE ?",
-            "f.status LIKE ?"
+            "f.departure_time LIKE ?",
+            "f.airline_code LIKE ?",
+            "f.price_cents <= ?",
+            "f.available_seats >= ?"
     };
 
     public List<Flight> search(String[] values) throws IllegalArgumentException {
@@ -174,8 +170,9 @@ public class FlightDAO implements DAO<Flight> {
     private static Object toParameter(int field, String value) throws IllegalArgumentException {
         try {
             return switch (field) {
-                case 0, 4, 5 -> Integer.parseInt(value);
-                case 6 -> Math.round(Double.parseDouble(value) * 100);
+                case 2 -> value + "%";
+                case 4 -> Math.round(Double.parseDouble(value) * 100);
+                case 5 -> Integer.parseInt(value);
                 default -> "%" + value + "%";
             };
         }
