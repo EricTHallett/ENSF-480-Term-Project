@@ -17,7 +17,7 @@ public final class ReservationsModule implements Module {
     };
 
     public String[] getSearchFields() {
-        return new String[]{"Email", "Flight Id", "Booked Seats", "Price", "Status","Payment"};
+        return new String[]{"Email", "Flight Id", "Booked Seats", "Max Price", "Status", "Payment"};
     }
 
     public Object[][] getActionButtonArray() { return actionButtons; }

@@ -26,6 +26,7 @@ public class FlightController {
         Aircraft aircraft = fleet.findById(aircraftId);
         if (aircraft == null || !aircraft.isActive()) throw new IllegalArgumentException("No active aircraft with ID " + aircraftId);
         requireFuture(departure);
+        requireRealistic(departure, arrival, price);
 
         flights.add(new Flight(0, airline, origin, destination, departure, arrival, price, aircraft.getSeats()));
     }
@@ -34,7 +35,8 @@ public class FlightController {
             LocalDateTime departure, LocalDateTime arrival, double price) {
         Flight flight = find(flightId);
         requireFuture(departure);
-        
+        requireRealistic(departure, arrival, price);
+
         boolean routeChanged = !flight.getOrigin().equalsIgnoreCase(origin)
                 || !flight.getDestination().equalsIgnoreCase(destination);
         if (routeChanged && reservations.hasActiveBookings(flightId)) {
@@ -59,6 +61,13 @@ public class FlightController {
         Flight flight = flights.findById(flightId);
         if (flight == null) throw new IllegalArgumentException("Flight " + flightId + " not found");
         return flight;
+    }
+
+    private static void requireRealistic(LocalDateTime departure, LocalDateTime arrival, double price) {
+        if (!arrival.isAfter(departure)) {
+            throw new IllegalArgumentException("Arrival time must be after departure time");
+        }
+        if (price > 10000) throw new IllegalArgumentException("Price can't be more than 10000");
     }
 
     private static void requireFuture(LocalDateTime departure) {

@@ -9,7 +9,7 @@ public class Reservation {
     private final PaymentMethod paymentMethod;
 
     public Reservation(User passenger, Flight flight, int numSeats, ReservationStatus status, PaymentMethod paymentMethod) {
-        if (!flight.isBookable()) throw new IllegalStateException("Flight cannot be booked.");
+        if (!flight.isBookable()) throw new IllegalStateException("Flight is full, departed, or removed");
         flight.reserveSeats(numSeats);
 
         this.passenger = passenger;
