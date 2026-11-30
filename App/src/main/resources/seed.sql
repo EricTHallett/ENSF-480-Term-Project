@@ -74,8 +74,8 @@ INSERT INTO User (email, role, first_name, last_name, is_active, promotion_sent_
     ("tim.ronald@email.com", "SYSTEM_ADMINISTRATOR", "Tim", "Ronald", 1, "2026-11-26"),
     ("eric.hallett@email.com", "CUSTOMER", "Eric", "Hallett", 1, NULL),
     ("jacob.plourde@email.com", "CUSTOMER", "Jacob", "Plourde", 1, NULL),
-    ("fadi@email.com", "CUSTOMER", "Fadi", "LastName", 1, NULL),
-    ("henrique.aguiar@email.com", "FLIGHT_AGENT", "Henrique", "Sach Aguiar", 1, NULL),
+    ("fadi.salman@email.com", "CUSTOMER", "Fadi", "Salman", 1, NULL),
+    ("henrique.aguiar@email.com", "FLIGHT_AGENT", "Henrique", "Sacht Aguiar", 1, NULL),
     ("dave.burgoin@email.com", "SYSTEM_ADMINISTRATOR", "Dave", "Burgoin", 1, NULL),
     ("alex.smith@email.com", "CUSTOMER", "Alex", "Smith", 0, NULL)
 ;
@@ -112,21 +112,21 @@ INSERT INTO Reservation (passenger_email, flight_id, num_seats, price_cents, sta
     ("jacob.plourde@email.com", 2, 2, 50000, "RESERVED", "PAYPAL"),
     ("jacob.plourde@email.com", 5, 2, 22000, "CANCELLED", "DEBIT"),
     ("jacob.plourde@email.com", 6, 5, 90000, "RESERVED", "DEBIT"),
-    ("fadi@email.com", 2, 1, 25000, "RESERVED", "CREDIT"),
-    ("fadi@email.com", 6, 4, 72000, "RESERVED", "CREDIT"),
-    ("fadi@email.com", 12, 2, 14000, "FULFILLED", "PAYPAL")
+    ("fadi.salman@email.com", 2, 1, 25000, "RESERVED", "CREDIT"),
+    ("fadi.salman@email.com", 6, 4, 72000, "RESERVED", "CREDIT"),
+    ("fadi.salman@email.com", 12, 2, 14000, "FULFILLED", "PAYPAL")
 ;
 
 INSERT INTO Payment (passenger_email, flight_id, amount_cents, method, status, created_at) VALUES
     ("eric.hallett@email.com", 11, 10500, "DEBIT", "PAID", "2026-09-20T14:05:00"),
-    ("fadi@email.com", 12, 14000, "PAYPAL", "PAID", "2026-10-25T09:30:00"),
+    ("fadi.salman@email.com", 12, 14000, "PAYPAL", "PAID", "2026-10-25T09:30:00"),
     ("jacob.plourde@email.com", 5, 22000, "DEBIT", "PAID", "2026-11-02T11:15:00"),
     ("jacob.plourde@email.com", 5, 22000, "DEBIT", "REFUNDED", "2026-11-05T16:40:00"),
     ("jacob.plourde@email.com", 2, 50000, "PAYPAL", "PAID", "2026-11-12T08:20:00"),
-    ("fadi@email.com", 2, 75000, "CREDIT", "PAID", "2026-11-14T13:00:00"),
-    ("fadi@email.com", 2, 50000, "CREDIT", "REFUNDED", "2026-11-18T10:10:00"),
+    ("fadi.salman@email.com", 2, 75000, "CREDIT", "PAID", "2026-11-14T13:00:00"),
+    ("fadi.salman@email.com", 2, 50000, "CREDIT", "REFUNDED", "2026-11-18T10:10:00"),
     ("jacob.plourde@email.com", 6, 90000, "DEBIT", "PAID", "2026-11-20T17:25:00"),
-    ("fadi@email.com", 6, 72000, "CREDIT", "PAID", "2026-11-22T12:45:00"),
+    ("fadi.salman@email.com", 6, 72000, "CREDIT", "PAID", "2026-11-22T12:45:00"),
     ("eric.hallett@email.com", 7, 64000, "CREDIT", "PAID", "2026-11-24T19:00:00"),
     ("eric.hallett@email.com", 9, 24000, "CRYPTO", "PAID", "2026-11-25T21:35:00"),
     ("john.doe@email.com", 7, 48000, "CREDIT", "PAID", "2026-11-27T15:50:00"),
