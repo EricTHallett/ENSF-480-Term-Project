@@ -83,7 +83,11 @@ public class ReservationDAO implements DAO<Reservation> {
         String strategy = result.getString("payment_strategy");
         PaymentMethod paymentMethod = strategy == null ? null : PaymentMethod.valueOf(strategy);
 
-        return new Reservation(passenger, flight, numSeats, priceCents, status, paymentMethod);
+        Reservation reservation = new Reservation(passenger, flight, numSeats, priceCents, status, paymentMethod);
+        if (status == ReservationStatus.RESERVED && flight.hasDeparted()) {
+            reservation.setStatus(ReservationStatus.FULFILLED);
+        }
+        return reservation;
     }
 
     public Reservation findByPassengerAndFlight(String passengerEmail, int flightId) {
