@@ -3,6 +3,7 @@ package ca.ucalgary.ensf480.flightreservation.ui;
 import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.FlowLayout;
+import java.awt.Dimension;
 import java.util.Arrays;
 import java.util.function.Consumer;
 
@@ -130,10 +131,20 @@ public final class MainFrame extends JFrame {
 
         fieldsPanel.add(search);
 
+        for (JTextField field : fields) field.addActionListener(e -> search.doClick());
+
         JButton clear = new JButton("Clear");
         UiStyle.secondaryButton(clear);
         clear.addActionListener(e -> showModule(module));
-        fieldsPanel.add(clear);
+
+        for (JButton button : new JButton[]{search, clear}) {
+            button.setPreferredSize(new Dimension(button.getPreferredSize().width, fields[0].getPreferredSize().height));
+            JPanel buttonPanel = new JPanel(new BorderLayout(0, 2));
+            buttonPanel.setOpaque(false);
+            buttonPanel.add(new JLabel(" "), BorderLayout.NORTH);
+            buttonPanel.add(button, BorderLayout.CENTER);
+            fieldsPanel.add(buttonPanel);
+        }
         
         bar.add(fieldsPanel, BorderLayout.CENTER);
         return bar;

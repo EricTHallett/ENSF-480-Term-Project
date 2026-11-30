@@ -10,11 +10,11 @@ import ca.ucalgary.ensf480.flightreservation.ui.Modules.Module;
 
 public final class CustomersModule implements Module {
     private final Object[][] actionButtons = {
-        {"Add Customer", (Consumer<String[]>) this::addCustomer, false},
-        {"View Customer", (Consumer<String[]>) this::viewCustomer},
+        {"View Customer", (Consumer<String[]>) this::viewCustomer, false},
         {"Update Customer", (Consumer<String[]>) this::updateCustomer},
         {"Deactivate Customer", (Consumer<String[]>) this::deactivateCustomer},
         {"Reactivate Customer", (Consumer<String[]>) this::reactivateCustomer},
+        {"Add Customer", (Consumer<String[]>) this::addCustomer, false},
     };
 
     public String[] getSearchFields() {
