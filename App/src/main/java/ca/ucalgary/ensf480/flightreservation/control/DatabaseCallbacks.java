@@ -6,6 +6,7 @@ import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.List;
 import java.util.stream.Collectors;
+import java.util.Locale;
 
 import ca.ucalgary.ensf480.flightreservation.database.AircraftDAO;
 import ca.ucalgary.ensf480.flightreservation.database.DatabaseManager;
@@ -80,9 +81,12 @@ public final class DatabaseCallbacks {
     }
 
     private static Object[][] toFlightRows(List<Flight> flights) {
+        DateTimeFormatter time = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm");
+        
         return flights.stream()
-                .map(f -> new Object[]{f.getId(), f.getAirline(), f.getDepartureTime(), f.getArrivalTime(),
-                        f.getTotalSeats(), f.getAvailableSeats(), f.getPrice(), f.getOrigin(),
+                .map(f -> new Object[]{f.getId(), f.getAirline(), f.getDepartureTime().format(time),
+                        f.getArrivalTime().format(time), f.getTotalSeats(), f.getAvailableSeats(),
+                        String.format(Locale.ROOT, "%.2f", f.getPrice()), f.getOrigin(),
                         f.getDestination(), f.getStatus().name()})
                     .toArray(Object[][]::new);
     }
@@ -165,7 +169,8 @@ public final class DatabaseCallbacks {
     private static Object[][] toReservationRows(List<Reservation> reservations) {
         return reservations.stream()
                 .map(r -> new Object[]{r.getPassenger().getEmail(), r.getFlight().getId(), r.getNumSeats(),
-                        r.getPriceCents() / 100.0, r.getStatus().name(), r.getPaymentMethod()})
+                        String.format(Locale.ROOT, "%.2f", r.getPriceCents() / 100.0),
+                        r.getStatus().name(), r.getPaymentMethod()})
                 .toArray(Object[][]::new);
     }
 
